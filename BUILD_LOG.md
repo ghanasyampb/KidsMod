@@ -212,3 +212,23 @@
     - Permanent Latest (Downloader Code `8514934`): https://github.com/ghanasyampb/KidsMod/releases/download/v1.1.1/KidsMod-tv.apk
     - Versioned (Obtainium / Direct): https://github.com/ghanasyampb/KidsMod/releases/download/v1.1.1/KidsMod-v1.1.1.apk
   - ADB install (`192.168.220.12:5555`): PASSED (`Performing Streamed Install` → `Success`; confirmed `versionCode=3`, `versionName=1.1.1`, zero-ADB flow verified on Mi TV)
+
+---
+
+### v1.1.2 (versionCode 4) — Android TV 11+ Blinking Countdown Pill Fix (iFFALCON TV) & Community TV Testing
+- Status: Confirmed on iFFALCON TV & Published to GitHub Releases
+- Root Cause:
+  - On Android TV 11+ (iFFALCON TV), showing or updating the `TYPE_ACCESSIBILITY_OVERLAY` countdown pill fires `AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED` with `event.packageName == packageName`. Previously, `KioskAccessibilityService.onAccessibilityEvent()` unconditionally called `overlayManager.hide()` whenever `pkg == packageName`, immediately hiding the pill until the next 1,000ms timer tick re-showed it.
+- Files modified:
+  - `app/src/main/java/com/kidsmod/tv/service/KioskAccessibilityService.kt`: Guarded `overlayManager.hide()` under `if (pkg == packageName)` so it only hides when `KidLauncherActivity.isForeground || ParentalGateActivity.isForeground` is true.
+  - `app/build.gradle.kts`: Bumped `versionCode = 4`, `versionName = "1.1.2"`.
+  - `README.md`, `CHANGELOG.md`, `fastlane/metadata/android/en-US/changelogs/4.txt`, `.github/ISSUE_TEMPLATE/device_report.md`: Added Google Play Protect (India / Google TV) sideload note, Tested TVs & Community Compatibility table, Help Build This Together section, TV Compatibility Report issue template, and `v1.1.2` changelogs.
+- Build & Release Verification:
+  - Unsigned (F-Droid) Release build (`clean assembleRelease` without `keystore.properties`): PASSED (`169,296 bytes` / `165.3 KB`)
+  - Signed Release + Lint (`assembleRelease lintDebug`): PASSED (`179,139 bytes` / `174.9 KB`, 0 lint errors)
+  - Signed APK SHA-256: `32575484085edd3c6b754907a0d3aebf6cccf69caf80023d2644b6ff2a73c720`
+  - GitHub Release URL: https://github.com/ghanasyampb/KidsMod/releases/tag/v1.1.2
+  - Uploaded Release Assets:
+    - Permanent Latest (Downloader Code `8514934`): https://github.com/ghanasyampb/KidsMod/releases/download/v1.1.2/KidsMod-tv.apk
+    - Versioned (Obtainium / Direct): https://github.com/ghanasyampb/KidsMod/releases/download/v1.1.2/KidsMod-v1.1.2.apk
+  - ADB connect & install (`192.168.220.41:5555`): PASSED (`connected to 192.168.220.41:5555` → `Performing Streamed Install` → `Success`; confirmed `versionCode=4`, `versionName=1.1.2`)
