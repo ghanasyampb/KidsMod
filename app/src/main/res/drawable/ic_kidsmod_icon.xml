@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Rounded Dark Slate Background -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M8,0 L40,0 A8,8 0 0,1 48,8 L48,40 A8,8 0 0,1 40,48 L8,48 A8,8 0 0,1 0,40 L0,8 A8,8 0 0,1 8,0 Z" />
+    <!-- Shield Outline (Sky Blue) -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M24,7 L38,13 L38,24 C38,32.5 32,39.5 24,42 C16,39.5 10,32.5 10,24 L10,13 Z" />
+    <!-- Inner Shield Cutout -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M24,11 L34,15.5 L34,24 C34,30.2 29.8,35.6 24,37.8 C18.2,35.6 14,30.2 14,24 L14,15.5 Z" />
+    <!-- Play / TV Triangle (Green) -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M20,18 L31,24 L20,30 Z" />
+</vector>

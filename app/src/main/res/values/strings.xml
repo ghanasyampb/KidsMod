@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KidsMod</string>
+
+    <!-- Parental Gate -->
+    <string name="gate_title_enter">Parent Check</string>
+    <string name="gate_title_exit">Parent Unlock</string>
+    <string name="gate_subtitle_enter">Solve to open KidsMod Setup</string>
+    <string name="gate_subtitle_exit">Solve to exit Kid Mode</string>
+    <string name="gate_wrong_answer">Try again — new problem</string>
+    <string name="gate_wrong_math_attempts">Try again — new problem (%1$d attempts left)</string>
+    <string name="gate_wrong_pin">Wrong PIN (%1$d attempts left)</string>
+    <string name="gate_wrong_dpad">Wrong sequence (%1$d attempts left)</string>
+    <string name="gate_lockout_countdown">Too many wrong attempts — wait %1$ds</string>
+    <string name="gate_btn_clear">CLR</string>
+    <string name="gate_btn_ok">OK</string>
+    <string name="gate_pin_prompt">Enter your 4–6 digit Parent PIN</string>
+    <string name="gate_dpad_prompt">Press your secret D-Pad sequence, then press OK</string>
+    <string name="gate_dpad_hint">Up / Down / Left / Right • Back or Del clears</string>
+    <string name="gate_setup_pin_title">Set Parent PIN</string>
+    <string name="gate_setup_pin_subtitle">Choose a 4–6 digit PIN for KidsMod</string>
+    <string name="gate_setup_pin_step1">Enter a new 4–6 digit PIN, then press OK</string>
+    <string name="gate_setup_pin_step2">Re-enter the same PIN to confirm</string>
+    <string name="gate_setup_dpad_title">Set D-Pad Sequence</string>
+    <string name="gate_setup_dpad_subtitle">Choose 4–8 directions (never shown on screen)</string>
+    <string name="gate_setup_dpad_step1">Press 4–8 directions (Up/Down/Left/Right), then press OK</string>
+    <string name="gate_setup_dpad_step2">Repeat the same sequence, then press OK</string>
+    <string name="gate_pin_length_error">Enter 4 to 6 digits</string>
+    <string name="gate_dpad_length_error">Press 4 to 8 directions</string>
+    <string name="gate_pin_mismatch">PINs did not match — start over</string>
+    <string name="gate_dpad_mismatch">Sequences did not match — start over</string>
+    <string name="gate_adb_reset_hint">Forgot lock? adb shell pm clear %1$s</string>
+
+    <!-- Setup Screen -->
+    <string name="setup_title">KidsMod Setup</string>
+    <string name="setup_duration_label">Session Duration</string>
+    <string name="setup_lock_label">Parent Lock</string>
+    <string name="setup_lock_math">Worded Math</string>
+    <string name="setup_lock_pin">Parent PIN</string>
+    <string name="setup_lock_dpad">D-Pad Sequence</string>
+    <string name="setup_lock_saved_math">Parent lock set to Worded Math</string>
+    <string name="setup_lock_saved_pin">Parent PIN saved</string>
+    <string name="setup_lock_saved_dpad">Invisible D-Pad Sequence saved</string>
+    <string name="setup_lock_adb_reset">Reset: adb shell pm clear %1$s</string>
+    <string name="setup_apps_label">Allowed Apps</string>
+    <string name="setup_start_kid_mode">Start Kid Mode</string>
+    <string name="setup_no_apps_selected">Select at least one app first</string>
+    <string name="setup_perm_overlay_missing">Overlay permission missing</string>
+    <string name="setup_perm_usage_missing">Usage access missing</string>
+    <string name="setup_perm_all_ok">Permissions ready</string>
+    <string name="setup_perm_grant_overlay">Grant Overlay</string>
+    <string name="setup_perm_grant_usage">Grant Usage</string>
+    <string name="setup_perm_adb_hint">Mi Box ADB: appops set %1$s GET_USAGE_STATS / SYSTEM_ALERT_WINDOW allow</string>
+
+    <!-- Kid Launcher -->
+    <string name="launcher_title">Kids TV</string>
+    <string name="launcher_parent_exit">Parent Exit</string>
+    <string name="launcher_times_up_title">Time\'s Up!</string>
+    <string name="launcher_times_up_subtitle">Screen time is finished for now.</string>
+    <string name="launcher_parent_unlock">Parent Unlock</string>
+    <string name="launcher_empty_apps">No allowed apps available</string>
+
+    <!-- Foreground Service Notification -->
+    <string name="notification_channel_name">KidsMod Kiosk Watchdog</string>
+    <string name="notification_title">KidsMod Active</string>
+    <string name="notification_text">Screen-time sandbox is running</string>
+</resources>

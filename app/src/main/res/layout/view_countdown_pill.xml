@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvOverlayCountdown"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/overlay_pill_bg"
+    android:clickable="false"
+    android:focusable="false"
+    android:fontFamily="monospace"
+    android:paddingStart="@dimen/overlay_pill_pad_h"
+    android:paddingTop="@dimen/overlay_pill_pad_v"
+    android:paddingEnd="@dimen/overlay_pill_pad_h"
+    android:paddingBottom="@dimen/overlay_pill_pad_v"
+    android:text="00:00"
+    android:textColor="@color/text_primary"
+    android:textSize="@dimen/text_body"
+    android:textStyle="bold" />

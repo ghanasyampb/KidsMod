@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Leanback TV Banner Background (320x180dp) -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M0,0 H320 V180 H0 Z" />
+    <!-- Subtle Accent Bar -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M0,140 H320 V180 H0 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M0,138 H320 V142 H0 Z" />
+    <!-- Centered Shield Emblem -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M160,24 L204,42 L204,76 C204,102 185,123 160,131 C135,123 116,102 116,76 L116,42 Z" />
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M160,34 L194,48 L194,76 C194,96 179,113 160,120 C141,113 126,96 126,76 L126,48 Z" />
+    <!-- Play Symbol -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M148,57 L180,76 L148,95 Z" />
+</vector>

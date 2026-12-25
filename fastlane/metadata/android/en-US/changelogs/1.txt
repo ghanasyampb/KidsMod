@@ -1,0 +1,6 @@
+Initial public release (v1.0.0):
+- Allowlist-only 10-foot D-pad Kid Launcher with zero-footprint Normal Mode
+- 3 Parental Lock modes: Worded Math, Parent PIN, and Invisible D-Pad Sequence with 5-attempt 30s lockout
+- Floating countdown overlay with 32dp HDMI overscan margins and 60s OLED burn-in pixel shifting
+- 350ms UsageStatsManager escape-vector watchdog and Direct-Boot reboot survival
+- 100% offline (zero INTERNET permission) and ~170 KB R8-shrunk APK

@@ -1,0 +1,132 @@
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="KidsMod icon" width="120" height="120" />
+</p>
+
+<h1 align="center">KidsMod</h1>
+
+<p align="center">
+  <strong>Zero-bloat, 100% offline Kids Kiosk Launcher &amp; Screen-Time Sandbox for Android TV</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ghanasyampb/KidsMod/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ghanasyampb/KidsMod?style=flat-square&color=38BDF8" alt="GitHub Release" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square" alt="MIT License" />
+  </a>
+  <img src="https://img.shields.io/badge/Android%20TV-API%2021%2B-0F172A?style=flat-square" alt="Android TV API 21+" />
+  <img src="https://img.shields.io/badge/Network-100%25%20Offline-22C55E?style=flat-square" alt="100% Offline" />
+  <img src="https://img.shields.io/badge/APK%20Size-~170%20KB-38BDF8?style=flat-square" alt="APK Size ~170 KB" />
+</p>
+
+---
+
+**KidsMod** locks your Android TV into a calm, allowlist-only Kid Launcher with a live countdown timer — and disappears completely when Kid Mode is off. Built in pure Kotlin + Android XML views for constrained 2 GB RAM TV boxes (such as **Xiaomi Mi Box 3 / Mi Box 4K / PatchWall**) without dropping a single frame during 4K video playback.
+
+## Features
+
+- **Zero-Footprint Normal Mode:** When Kid Mode is inactive, `KioskWatchdogService` is stopped, no overlay is attached, and the `CATEGORY_HOME` alias (`KidHomeAlias`) is disabled — your TV behaves 100% normally with no Home-picker prompts.
+- **Allowlist-Only 10-Foot Launcher:** Clean D-pad app grid displaying only parent-approved apps, with `32dp` HDMI overscan safe-area margins and smooth `1.05x` focus scaling.
+- **Floating Countdown Pill:** `FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCHABLE` overlay that never steals D-pad focus from video players or games, featuring **60-second OLED burn-in pixel shifting** and zero-churn text caching.
+- **Fast Escape-Vector Watchdog:** 350ms `UsageStatsManager` watchdog that immediately snaps back to Kid Launcher if a child presses **Home**, **Settings**, **Google Assistant**, or OEM hardware buttons (**Netflix**, **Prime Video**, **PatchWall**).
+- **Power-Unplug & Reboot Survival:** Single-write `endTimestamp` stored in Direct-Boot-safe Device-Protected Storage (zero periodic disk writes), with RTC cold-boot rollback protection and automatic lock recovery via `BootReceiver`.
+- **100% Offline & Private:** Zero `INTERNET` permission, zero analytics, zero telemetry.
+
+## 3 Parental Lock Modes
+
+KidsMod protects both **Setup entry** and **Kid Mode exit** using your choice of three D-pad-native locks (with a persisted **30-second lockout** after 5 wrong attempts):
+
+| Mode | How It Works | Best For |
+| :--- | :--- | :--- |
+| **Worded Math** *(default)* | Randomized English-word arithmetic (e.g., *"What is fourteen plus nineteen?"*) with 2-digit answers on a 3×4 D-pad keypad. | Toddlers & young kids who can't read or solve two-digit math yet. |
+| **Parent PIN** | 4–6 digit PIN hashed with SHA-256 (constant-time verified) and masked as `• • • •` on the 3×4 keypad. | Older kids who can solve math problems. |
+| **Invisible D-Pad Sequence** | 4–8 directional presses (`Up / Down / Left / Right`) showing only neutral filled dots (`● ● ● ●`) — never arrows — to defeat shoulder-surfing. | Clever kids watching the screen while parents unlock. |
+
+## Zero-Bloat Architecture
+
+KidsMod avoids heavyweight frameworks to keep RAM usage negligible and the release APK around **~170 KB**:
+
+| Concern | KidsMod Implementation | Avoided Bloat |
+| :--- | :--- | :--- |
+| **UI & Focus** | Pure Android XML (`LinearLayout`, `RecyclerView`, `GridLayout`) + custom `state_focused` drawables | Jetpack Compose, `androidx.leanback` |
+| **Persistence** | Single-write `SharedPreferences` in Device-Protected Storage | Room, SQLite, DataStore |
+| **Background Loop** | Single `Handler(Looper.getMainLooper())` tick inside `KioskWatchdogService` | WorkManager, RxJava, Coroutines Flows |
+| **App Icons & Banners** | Direct `PackageManager.getApplicationBanner()` / `getApplicationIcon()` + XML Vectors | Glide, Coil, Picasso, Lottie |
+| **Networking** | None (100% offline) | Retrofit, OkHttp, Analytics SDKs |
+
+## Installation
+
+### Option 1: Obtainium (Recommended for Automatic Updates)
+1. Install [Obtainium](https://github.com/ImranR98/Obtainium) on your Android TV or phone.
+2. Tap **Add App** and paste:
+   ```text
+   https://github.com/ghanasyampb/KidsMod
+   ```
+3. Obtainium automatically tracks GitHub Releases and installs signed `KidsMod-v*.apk` updates.
+
+### Option 2: Direct APK Download
+Download `KidsMod-v1.0.0.apk` from the [GitHub Releases](https://github.com/ghanasyampb/KidsMod/releases/latest) page and sideload it onto your Android TV.
+
+### Option 3: Install via ADB
+```bash
+adb connect <TV_IP>:5555
+adb install -r KidsMod-v1.0.0.apk
+```
+
+## Mi Box / Android TV `appops` Setup
+
+Many Android TV builds (especially **Xiaomi Mi Box 3 / Mi Box 4K / PatchWall**) hide **Display over other apps** and **Usage access** in TV Settings. Grant both permissions in two seconds via ADB:
+
+```bash
+# Allow UsageStatsManager (Foreground Watchdog)
+adb shell appops set io.github.ghanasyampb.kidsmod GET_USAGE_STATS allow
+
+# Allow System Alert Window (Floating Countdown Pill)
+adb shell appops set io.github.ghanasyampb.kidsmod SYSTEM_ALERT_WINDOW allow
+```
+
+Verify permissions:
+```bash
+adb shell appops get io.github.ghanasyampb.kidsmod GET_USAGE_STATS
+adb shell appops get io.github.ghanasyampb.kidsmod SYSTEM_ALERT_WINDOW
+```
+
+See [docs/adb-commands.md](docs/adb-commands.md) for debugging, logcat filters, and reboot-survival testing commands.
+
+## Forgotten-PIN / Lockout Recovery
+
+If you forget your Parent PIN or Invisible D-Pad Sequence, clear app data via ADB to reset KidsMod back to **Worded Math**:
+
+```bash
+adb shell pm clear io.github.ghanasyampb.kidsmod
+```
+
+> **Note:** Re-run the two `appops set` commands above if your TV OS resets special permissions after `pm clear`.
+
+## Building from Source (F-Droid Compatible)
+
+KidsMod builds cleanly with **no keystore required** (producing an unsigned release APK suitable for F-Droid) and excludes Google's encrypted `dependenciesInfo` signing block.
+
+```bash
+# Unsigned release APK (F-Droid style)
+./gradlew assembleRelease
+
+# Debug APK + Lint check
+./gradlew assembleDebug lintDebug
+```
+
+To build a **signed** release APK locally, create a gitignored `keystore.properties` in the project root (or set environment variables `KIDSMOD_KEYSTORE_PATH`, `KIDSMOD_KEYSTORE_PASSWORD`, `KIDSMOD_KEY_ALIAS`, `KIDSMOD_KEY_PASSWORD`):
+
+```properties
+storeFile=/path/to/kidsmod-release.jks
+storePassword=your-store-password
+keyAlias=kidsmod
+keyPassword=your-key-password
+```
+
+## Contributing & License
+
+Contributions that respect the zero-bloat engineering rules are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+
+Released under the [MIT License](LICENSE).

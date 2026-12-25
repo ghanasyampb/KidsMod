@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/overscan_margin">
+
+    <!-- Left column: Prompt & Answer Display -->
+    <LinearLayout
+        android:id="@+id/layoutPromptColumn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingEnd="32dp">
+
+        <TextView
+            android:id="@+id/tvGateTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/gate_title_enter"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvGateSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/gate_subtitle_enter"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_body" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/tvMathQuestion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_header"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvAnswerInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@color/bg_surface_elevated"
+            android:gravity="center"
+            android:padding="14dp"
+            android:text="_ _"
+            android:textColor="@color/accent_primary"
+            android:textSize="@dimen/text_header_large"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvGateFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="@string/gate_wrong_answer"
+            android:textColor="@color/accent_danger"
+            android:textSize="@dimen/text_label"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/tvGateHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/text_label"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Right column: Closed 3x4 D-pad Numeric Keypad -->
+    <GridLayout
+        android:id="@+id/gridKeypad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:columnCount="3"
+        android:rowCount="4">
+
+        <!-- Row 1: 1 2 3 -->
+        <Button
+            android:id="@+id/btnKey1"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKey4"
+            android:nextFocusLeft="@+id/btnKey1"
+            android:nextFocusRight="@+id/btnKey2"
+            android:nextFocusUp="@+id/btnKey1"
+            android:text="1"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnKey2"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKey5"
+            android:nextFocusLeft="@+id/btnKey1"
+            android:nextFocusRight="@+id/btnKey3"
+            android:nextFocusUp="@+id/btnKey2"
+            android:text="2"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnKey3"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKey6"
+            android:nextFocusLeft="@+id/btnKey2"
+            android:nextFocusRight="@+id/btnKey3"
+            android:nextFocusUp="@+id/btnKey3"
+            android:text="3"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <!-- Row 2: 4 5 6 -->
+        <Button
+            android:id="@+id/btnKey4"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKey7"
+            android:nextFocusLeft="@+id/btnKey4"
+            android:nextFocusRight="@+id/btnKey5"
+            android:nextFocusUp="@+id/btnKey1"
+            android:text="4"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnKey5"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKey8"
+            android:nextFocusLeft="@+id/btnKey4"
+            android:nextFocusRight="@+id/btnKey6"
+            android:nextFocusUp="@+id/btnKey2"
+            android:text="5"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnKey6"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKey9"
+            android:nextFocusLeft="@+id/btnKey5"
+            android:nextFocusRight="@+id/btnKey6"
+            android:nextFocusUp="@+id/btnKey3"
+            android:text="6"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <!-- Row 3: 7 8 9 -->
+        <Button
+            android:id="@+id/btnKey7"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKeyClear"
+            android:nextFocusLeft="@+id/btnKey7"
+            android:nextFocusRight="@+id/btnKey8"
+            android:nextFocusUp="@+id/btnKey4"
+            android:text="7"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnKey8"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKey0"
+            android:nextFocusLeft="@+id/btnKey7"
+            android:nextFocusRight="@+id/btnKey9"
+            android:nextFocusUp="@+id/btnKey5"
+            android:text="8"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnKey9"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKeyOk"
+            android:nextFocusLeft="@+id/btnKey8"
+            android:nextFocusRight="@+id/btnKey9"
+            android:nextFocusUp="@+id/btnKey6"
+            android:text="9"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <!-- Row 4: CLR 0 OK -->
+        <Button
+            android:id="@+id/btnKeyClear"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKeyClear"
+            android:nextFocusLeft="@+id/btnKeyClear"
+            android:nextFocusRight="@+id/btnKey0"
+            android:nextFocusUp="@+id/btnKey7"
+            android:text="@string/gate_btn_clear"
+            android:textColor="@color/accent_warning"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnKey0"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKey0"
+            android:nextFocusLeft="@+id/btnKeyClear"
+            android:nextFocusRight="@+id/btnKeyOk"
+            android:nextFocusUp="@+id/btnKey8"
+            android:text="0"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnKeyOk"
+            android:layout_width="@dimen/keypad_btn_width"
+            android:layout_height="@dimen/keypad_btn_height"
+            android:layout_margin="@dimen/keypad_btn_margin"
+            android:background="@drawable/btn_primary_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnKeyOk"
+            android:nextFocusLeft="@+id/btnKey0"
+            android:nextFocusRight="@+id/btnKeyOk"
+            android:nextFocusUp="@+id/btnKey9"
+            android:text="@string/gate_btn_ok"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+
+    </GridLayout>
+
+</LinearLayout>

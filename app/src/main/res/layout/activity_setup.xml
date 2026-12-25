@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:padding="@dimen/overscan_margin">
+
+    <!-- Top Bar: Title + Start Kid Mode -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvSetupTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/setup_title"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnStartKidMode"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/btn_primary_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnDur90"
+            android:nextFocusLeft="@+id/btnDur90"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/setup_start_kid_mode"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Permissions Check Banner -->
+    <LinearLayout
+        android:id="@+id/layoutPermBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@color/bg_surface"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/tvPermissionStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/setup_perm_all_ok"
+            android:textColor="@color/accent_success"
+            android:textSize="@dimen/text_label" />
+
+        <Button
+            android:id="@+id/btnGrantOverlay"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnDur15"
+            android:nextFocusUp="@+id/btnStartKidMode"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/setup_perm_grant_overlay"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnGrantUsage"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnDur30"
+            android:nextFocusUp="@+id/btnStartKidMode"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/setup_perm_grant_usage"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Duration Picker Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="140dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:text="@string/setup_duration_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_label"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnDur15"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnGateMath"
+            android:nextFocusLeft="@+id/btnDur15"
+            android:nextFocusRight="@+id/btnDur30"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="15 min"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+
+        <Button
+            android:id="@+id/btnDur30"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnGateMath"
+            android:nextFocusLeft="@+id/btnDur15"
+            android:nextFocusRight="@+id/btnDur45"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="30 min"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+
+        <Button
+            android:id="@+id/btnDur45"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnGatePin"
+            android:nextFocusLeft="@+id/btnDur30"
+            android:nextFocusRight="@+id/btnDur60"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="45 min"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+
+        <Button
+            android:id="@+id/btnDur60"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnGateDpad"
+            android:nextFocusLeft="@+id/btnDur45"
+            android:nextFocusRight="@+id/btnDur90"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="60 min"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+
+        <Button
+            android:id="@+id/btnDur90"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/btnGateDpad"
+            android:nextFocusLeft="@+id/btnDur60"
+            android:nextFocusRight="@+id/btnStartKidMode"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="90 min"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+    </LinearLayout>
+
+    <!-- Parental Lock Mode Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="140dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:text="@string/setup_lock_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_label"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnGateMath"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/rvSetupApps"
+            android:nextFocusLeft="@+id/btnGateMath"
+            android:nextFocusRight="@+id/btnGatePin"
+            android:nextFocusUp="@+id/btnDur15"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/setup_lock_math"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+
+        <Button
+            android:id="@+id/btnGatePin"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/rvSetupApps"
+            android:nextFocusLeft="@+id/btnGateMath"
+            android:nextFocusRight="@+id/btnGateDpad"
+            android:nextFocusUp="@+id/btnDur45"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/setup_lock_pin"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+
+        <Button
+            android:id="@+id/btnGateDpad"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@drawable/keypad_btn_bg"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:nextFocusDown="@+id/rvSetupApps"
+            android:nextFocusLeft="@+id/btnGatePin"
+            android:nextFocusRight="@+id/btnGateDpad"
+            android:nextFocusUp="@+id/btnDur60"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/setup_lock_dpad"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_label" />
+
+        <TextView
+            android:id="@+id/tvGateResetHint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:maxLines="1"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/text_label" />
+    </LinearLayout>
+
+    <!-- Apps Header -->
+    <TextView
+        android:id="@+id/tvAppsHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/setup_apps_label"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_label"
+        android:textStyle="bold" />
+
+    <!-- Allowlist Grid -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSetupApps"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingTop="6dp" />
+
+</LinearLayout>

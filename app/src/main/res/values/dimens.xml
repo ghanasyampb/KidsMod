@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mandatory 32dp TV Overscan Safe-Area Margin -->
+    <dimen name="overscan_margin">32dp</dimen>
+
+    <!-- Focus Indicator -->
+    <dimen name="focus_border_width">2dp</dimen>
+    <dimen name="card_corner_radius">12dp</dimen>
+
+    <!-- 10-Foot Typography (Minimum 16sp-18sp labels, 24sp+ headers) -->
+    <dimen name="text_header_large">32sp</dimen>
+    <dimen name="text_header">26sp</dimen>
+    <dimen name="text_subheader">20sp</dimen>
+    <dimen name="text_body">18sp</dimen>
+    <dimen name="text_label">16sp</dimen>
+
+    <!-- Keypad Dimensions -->
+    <dimen name="keypad_btn_width">96dp</dimen>
+    <dimen name="keypad_btn_height">64dp</dimen>
+    <dimen name="keypad_btn_margin">6dp</dimen>
+
+    <!-- App Tile Dimensions -->
+    <dimen name="app_tile_width">192dp</dimen>
+    <dimen name="app_tile_height">144dp</dimen>
+    <dimen name="app_tile_icon_size">64dp</dimen>
+    <dimen name="app_tile_margin">8dp</dimen>
+
+    <!-- Countdown Overlay Pill -->
+    <dimen name="overlay_pill_pad_h">14dp</dimen>
+    <dimen name="overlay_pill_pad_v">6dp</dimen>
+    <dimen name="overlay_pill_radius">16dp</dimen>
+</resources>
