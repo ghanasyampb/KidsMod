@@ -1,0 +1,4 @@
+Android TV 11+ Countdown Pill Fix (v1.1.2):
+- Fixed blinking floating countdown pill on Android TV 11+ devices (such as iFFALCON TV) where accessibility overlay window events triggered self-hide
+- Added Google Play Protect (India / Google TV) sideload guide and Tested TVs compatibility table
+- Added TV Compatibility Report issue template for community testing worldwide

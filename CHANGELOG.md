@@ -5,6 +5,14 @@ All notable changes to **KidsMod** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-12-26
+
+### Fixed
+- **Android TV 11+ Blinking Countdown Pill (iFFALCON TV):** Guarded `overlayManager.hide()` in `KioskAccessibilityService` so `TYPE_WINDOW_STATE_CHANGED` events emitted by KidsMod's own `TYPE_ACCESSIBILITY_OVERLAY` countdown pill no longer hide the pill on Android TV 11+ unless `KidLauncherActivity` or `ParentalGateActivity` is actually in the foreground.
+
+### Added
+- **Community & TV Testing Docs:** Added a Google Play Protect (India / Google TV) sideload guide, a Tested TVs & Community Compatibility table, a community contributor call-to-action in `README.md`, and a `TV Compatibility Report` GitHub issue template (`.github/ISSUE_TEMPLATE/device_report.md`).
+
 ## [1.1.1] - 2026-12-26
 
 ### Added

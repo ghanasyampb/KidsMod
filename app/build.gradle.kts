@@ -35,8 +35,8 @@ android {
         applicationId = "io.github.ghanasyampb.kidsmod"
         minSdk = 21
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.1.2"
     }
 
     // Required by F-Droid: exclude Google's encrypted dependency metadata signing block.

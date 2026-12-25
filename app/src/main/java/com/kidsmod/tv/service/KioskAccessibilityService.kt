@@ -73,7 +73,9 @@ class KioskAccessibilityService : AccessibilityService() {
         }
 
         if (pkg == packageName) {
-            overlayManager.hide()
+            if (KidLauncherActivity.isForeground || ParentalGateActivity.isForeground) {
+                overlayManager.hide()
+            }
             return
         }
 

@@ -74,13 +74,21 @@ KidsMod avoids heavyweight frameworks to keep RAM usage negligible and the relea
 
 > **Note:** Fire TV users may need the **Downloader Browser Plugin** installed for direct URL downloads.
 
+> [!IMPORTANT]
+> **Google Play Protect Note (India / Google TV):** On newer Google TV / Android TV builds (especially in India and other regions with Google's *Enhanced Fraud Protection*), Play Protect automatically blocks sideloaded APKs that declare an Accessibility Service — **even for 100% offline, open-source apps with zero `INTERNET` permission** like KidsMod.
+>
+> **3-step TV remote fix:**
+> 1. Open **Google Play Store** → **Profile icon** → **Play Protect** → **Gear icon (Settings)** → temporarily turn **OFF** *"Scan apps with Play Protect"*.
+> 2. Install KidsMod via **Downloader (`8514934`)** (or your downloaded APK).
+> 3. Return to Play Protect and turn **"Scan apps with Play Protect"** back **ON**.
+
 ### Option 2: Direct APK Download
-Download `KidsMod-tv.apk` (permanent latest filename) or `KidsMod-v1.1.1.apk` from the [GitHub Releases](https://github.com/ghanasyampb/KidsMod/releases/latest) page and sideload it onto your Android TV.
+Download `KidsMod-tv.apk` (permanent latest filename) or `KidsMod-v1.1.2.apk` from the [GitHub Releases](https://github.com/ghanasyampb/KidsMod/releases/latest) page and sideload it onto your Android TV.
 
 ### Option 3: Install via ADB
 ```bash
 adb connect <TV_IP>:5555
-adb install -r KidsMod-v1.1.1.apk
+adb install -r KidsMod-v1.1.2.apk
 ```
 
 ### Option 4: Obtainium (Automatic Updates)
@@ -153,6 +161,36 @@ storePassword=your-store-password
 keyAlias=kidsmod
 keyPassword=your-key-password
 ```
+
+## Tested TVs & Community Compatibility
+
+Android TV manufacturers customize Settings, Accessibility intents, and hardware remote keys differently across regions and OS versions. Here is the live compatibility table verified by real families:
+
+| TV / Streaming Device | OS Version | Status | Notes |
+| :--- | :--- | :---: | :--- |
+| **Xiaomi Mi TV** | Android TV 9 | ✅ | Zero-ADB remote setup verified (automatic Mi TV Accessibility stub bypass). |
+| **iFFALCON TV** | Android TV 11+ | ✅ | Zero-ADB setup & steady floating countdown pill verified in `v1.1.2`. |
+| **Sony Bravia** | Android TV / Google TV | 🧪 *Needs testing* | Help test & report your results! |
+| **TCL** | Android TV / Google TV | 🧪 *Needs testing* | Help test & report your results! |
+| **Xiaomi Mi Box 3 / Mi Box S 4K** | Android TV 8–12 | 🧪 *Needs testing* | Help test & report your results! |
+| **Amazon Fire TV / Fire Stick** | Fire OS | 🧪 *Needs testing* | Help test & report your results! |
+| **Nvidia Shield TV** | Android TV 11 | 🧪 *Needs testing* | Help test & report your results! |
+| **Hisense** | Android TV / Google TV | 🧪 *Needs testing* | Help test & report your results! |
+| **Onn 4K / 4K Pro** | Google TV | 🧪 *Needs testing* | Help test & report your results! |
+| **Chromecast with Google TV** | Google TV | 🧪 *Needs testing* | Help test & report your results! |
+
+**Tested KidsMod on your TV?** Please [submit a 1-minute TV Compatibility Report](https://github.com/ghanasyampb/KidsMod/issues/new?template=device_report.md) so we can add your device to this table and fix any OEM quirks for other parents!
+
+## Help Build This Together (Community Movement)
+
+KidsMod started as a parent's weekend project to keep kids safe on an Android TV without paying monthly subscriptions, running ads, or installing bloated cloud trackers. Because every TV brand (Sony, TCL, Xiaomi, Hisense, Fire TV, Shield, Onn, Chromecast) has its own remote buttons and OS quirks, **we need parents and developers worldwide to make it bulletproof on every living-room TV**:
+
+- **Test on your TV:** Install via Downloader (`8514934`), try breaking out with Home / Back / Settings / Netflix / Prime / Assistant buttons, and file a [TV Compatibility Report](https://github.com/ghanasyampb/KidsMod/issues/new?template=device_report.md).
+- **Report OEM quirks:** Tell us how your TV handles Accessibility toggles, Play Protect, or power-unplug reboots.
+- **Contribute fixes & improvements:** Fork the repo, pick up an OEM quirk or feature, and open a Pull Request following our zero-bloat rules in [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+- **Add translations:** Help translate `strings.xml` so families everywhere can use KidsMod in their native language.
+
+Together we can keep KidsMod **100% free, 100% offline, open-source, and zero-bloat** for every family.
 
 ## Contributing & License
 
