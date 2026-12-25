@@ -32,6 +32,10 @@ Before submitting a pull request, please review [AGENTS.md](AGENTS.md) and [PROJ
    ```
 4. Test on a physical Android TV box or Android TV emulator using only D-pad navigation.
 
+## Release Checklist (Maintainers)
+
+- On **every** GitHub Release, always upload a copy of the signed release APK named **`KidsMod-tv.apk`** (fixed unversioned filename) alongside the versioned `KidsMod-vX.Y.Z.apk`. This ensures the permanent latest URL (`https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk`) and the AFTVnews Downloader short code never break.
+
 ## Reporting Bugs & Requesting Features
 
 Please use the provided GitHub issue templates and include your Android TV device model, Android API level, and `adb logcat -s KidsMod:* KioskWatchdog:* ParentalGate:*` output when reporting bugs.

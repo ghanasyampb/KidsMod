@@ -57,22 +57,34 @@ KidsMod avoids heavyweight frameworks to keep RAM usage negligible and the relea
 
 ## Installation
 
-### Option 1: Obtainium (Recommended for Automatic Updates)
-1. Install [Obtainium](https://github.com/ImranR98/Obtainium) on your Android TV or phone.
-2. Tap **Add App** and paste:
-   ```text
-   https://github.com/ghanasyampb/KidsMod
-   ```
-3. Obtainium automatically tracks GitHub Releases and installs signed `KidsMod-v*.apk` updates.
+### Option 1: Downloader by AFTVnews (Easiest on Android TV / Fire TV)
+1. Install **Downloader by AFTVnews** from the Google Play Store (Android TV) or Amazon Appstore (Fire TV).
+2. Open Downloader and enter either the short code or the permanent latest APK URL:
+   - **Downloader Code:** `<AFTVNEWS_CODE>`
+   - **Direct URL (always latest):**
+     ```text
+     https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk
+     ```
+3. When the download finishes, select **Install** (enable *Install unknown apps* for Downloader if prompted).
+
+> **Note:** Fire TV users may need the **Downloader Browser Plugin** installed for direct URL downloads.
 
 ### Option 2: Direct APK Download
-Download `KidsMod-v1.0.0.apk` from the [GitHub Releases](https://github.com/ghanasyampb/KidsMod/releases/latest) page and sideload it onto your Android TV.
+Download `KidsMod-tv.apk` (permanent latest filename) or `KidsMod-v1.0.0.apk` from the [GitHub Releases](https://github.com/ghanasyampb/KidsMod/releases/latest) page and sideload it onto your Android TV.
 
 ### Option 3: Install via ADB
 ```bash
 adb connect <TV_IP>:5555
 adb install -r KidsMod-v1.0.0.apk
 ```
+
+### Option 4: Obtainium (Automatic Updates)
+1. Install [Obtainium](https://github.com/ImranR98/Obtainium) on your Android TV or phone.
+2. Tap **Add App** and paste:
+   ```text
+   https://github.com/ghanasyampb/KidsMod
+   ```
+3. Obtainium automatically tracks GitHub Releases and installs signed `KidsMod-v*.apk` updates.
 
 ## Mi Box / Android TV `appops` Setup
 
