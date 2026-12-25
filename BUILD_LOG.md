@@ -137,7 +137,7 @@
 
 ## Phase 7 — GitHub + F-Droid + Obtainium Release Prep & Publish
 
-- [ ] **Phase 7 — Open-Source & Distribution Readiness:**
+- [x] **Phase 7 — Open-Source & Distribution Readiness:**
   1. **Package ID (`applicationId`):** Detect the authenticated GitHub username (e.g., via `gh api user --jq .login`, sanitized to lowercase with `-` → `_`) and update `applicationId` in `app/build.gradle.kts` to `io.github.<username>.kidsmod` (keep `namespace = "com.kidsmod.tv"` so Kotlin package & `.KidHomeAlias` remain clean; verify `KidLauncherActivity.HOME_ALIAS_CLASS` still resolves cleanly, and update `docs/adb-commands.md` + `SetupActivity` ADB hints dynamically using `packageName`).
   2. **F-Droid & GitHub Compatible Signing (`app/build.gradle.kts`):**
      - Remove hardcoded `signingConfig = signingConfigs.getByName("debug")` from `release`.
@@ -157,10 +157,17 @@
      - Update `Phase 7 Notes` below with the GitHub repo URL, Release URL, new `applicationId`, keystore path reminder, and final signed APK size.
 
 ### Phase 7 Notes
-- Status: Pending
-- GitHub Repo URL:
-- GitHub Release URL (Obtainium-ready):
-- Final `applicationId`:
-- Local Keystore Path (keep backed up, outside Git):
-- Final Signed Release APK size:
+- Status: Completed
+- GitHub Repo URL: https://github.com/ghanasyampb/KidsMod
+- GitHub Release URL (Obtainium-ready): https://github.com/ghanasyampb/KidsMod/releases/tag/v1.0.0
+- Direct APK Download URL: https://github.com/ghanasyampb/KidsMod/releases/download/v1.0.0/KidsMod-v1.0.0.apk
+- Signed APK SHA-256: `cda77a3c1c69001cb7b7bf8f792d4b499f0f6ad0b71db0954ba26be995869811`
+- Final `applicationId`: `io.github.ghanasyampb.kidsmod` (with `namespace = "com.kidsmod.tv"` and merged manifest verified: `package="io.github.ghanasyampb.kidsmod"`, `com.kidsmod.tv.KidHomeAlias`, zero `INTERNET` permission)
+- Local Keystore Path (keep backed up, outside Git): `E:\Backup\Python\KidsMod-keystore\kidsmod-release.jks` (referenced via local gitignored `keystore.properties`; never committed)
+- Final Unsigned (F-Droid) Release APK size: **164,128 bytes (160.3 KB / 0.157 MB)** (`assembleRelease` without `keystore.properties` — PASSED)
+- Final Signed (GitHub/Obtainium) Release APK size: **173,889 bytes (169.8 KB / 0.166 MB)** (`assembleDebug assembleRelease lintDebug` — PASSED, 0 lint errors)
+- GitHub Topics Set: `android-tv`, `fdroid`, `foss`, `kiosk`, `kotlin`, `mi-box`, `parental-controls`, `screen-time`
 - Notes / next steps for F-Droid submission:
+  - Repository includes MIT `LICENSE`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, GitHub issue templates, and complete `fastlane/metadata/android/en-US/` metadata + 512×512 `images/icon.png`.
+  - `dependenciesInfo` is disabled (`includeInApk = false`, `includeInBundle = false`) and `assembleRelease` builds cleanly unsigned when no keystore is configured.
+  - Ready to open an RFP / Merge Request against `fdroid/fdroiddata` pointing to tag `v1.0.0` (`versionCode: 1`, `versionName: 1.0.0`, `applicationId: io.github.ghanasyampb.kidsmod`).
