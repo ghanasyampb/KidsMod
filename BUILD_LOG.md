@@ -193,7 +193,7 @@
 ---
 
 ### v1.1.1 (versionCode 3) — Universal Android TV Accessibility Settings Fix (Mi TV Stub Bypass)
-- Status: Built & Installed on Mi TV (awaiting on-device confirmation before committing/pushing)
+- Status: Confirmed on Mi TV (Zero-ADB) & Published to GitHub Releases
 - Mi TV (`192.168.220.12:5555`, Android TV 9 / API 28) ADB Findings:
   - `cmd package resolve-activity -a android.settings.ACCESSIBILITY_SETTINGS` resolved to `com.google.android.tv.frameworkpackagestubs/.Stubs$SettingsStub` (`/system/app/FrameworkPackageStubs/FrameworkPackageStubs.apk`), which displays *"You don't have an app that can do this"*.
   - `dumpsys package com.android.tv.settings` + `TvSettings.apk` inspection confirmed Mi TV's Android TV 9 `com.android.tv.settings` has **no** standalone exported `AccessibilityActivity`; Accessibility is hosted as `AccessibilityFragment` inside `com.android.tv.settings/.MainSettings`.
@@ -202,8 +202,13 @@
   - `app/src/main/java/com/kidsmod/tv/setup/SetupActivity.kt`: Updated `openAccessibilitySettings()` to (1) probe known direct exported Android TV / AOSP Accessibility components first (`com.android.tv.settings/.accessibility.AccessibilityActivity`, `.system.AccessibilityActivity`, `.device.AccessibilityActivity`, `com.android.settings/.Settings$AccessibilitySettingsActivity`) verifying `resolveActivity` + `activityInfo.exported` + non-stub, (2) only launch `Settings.ACTION_ACCESSIBILITY_SETTINGS` if its resolved activity is exported and does not contain `Stub`, `NotSupported`, `Unsupported`, `Fallback`, or `frameworkpackagestubs`, and (3) fall back cleanly to `Settings.ACTION_SETTINGS` (or `com.android.tv.settings/.MainSettings`) with a clear `Toast.LENGTH_LONG` guide.
   - `app/src/main/res/values/strings.xml`: Updated `setup_perm_accessibility_fallback_toast` to `"Open Device Preferences → Accessibility → KidsMod → Turn ON"`.
   - `app/build.gradle.kts`: Bumped `versionCode = 3`, `versionName = "1.1.1"`.
-- Build & Device Verification:
-  - Release build (`.\gradlew.bat assembleRelease`): PASSED (`BUILD SUCCESSFUL`)
-  - Release APK size: **179,118 bytes (174.9 KB / 0.171 MB)**
-  - ADB install (`192.168.220.12:5555`): PASSED (`Performing Streamed Install` → `Success`)
-  - Installed version verification (`dumpsys package io.github.ghanasyampb.kidsmod`): Confirmed `versionCode=3`, `versionName=1.1.1`
+  - `README.md`, `CHANGELOG.md`, `fastlane/metadata/android/en-US/changelogs/3.txt`, `fastlane/metadata/android/en-US/full_description.txt`: Documented Zero-ADB Remote-Only Setup, moved ADB `appops` to optional legacy fallback, updated APK size badge (`~175 KB`), and added `v1.1.1` F-Droid metadata.
+- Build & Release Verification:
+  - Unsigned (F-Droid) Release build (`clean assembleRelease` without `keystore.properties`): PASSED (`169,276 bytes` / `165.3 KB`)
+  - Signed Release + Lint (`assembleRelease lintDebug`): PASSED (`179,118 bytes` / `174.9 KB`, 0 lint errors)
+  - Signed APK SHA-256: `e87601bffc895a221321ae188106f69ec6e3dcfa8e0e862cfe5971e43c10a77f`
+  - GitHub Release URL: https://github.com/ghanasyampb/KidsMod/releases/tag/v1.1.1
+  - Uploaded Release Assets:
+    - Permanent Latest (Downloader Code `8514934`): https://github.com/ghanasyampb/KidsMod/releases/download/v1.1.1/KidsMod-tv.apk
+    - Versioned (Obtainium / Direct): https://github.com/ghanasyampb/KidsMod/releases/download/v1.1.1/KidsMod-v1.1.1.apk
+  - ADB install (`192.168.220.12:5555`): PASSED (`Performing Streamed Install` → `Success`; confirmed `versionCode=3`, `versionName=1.1.1`, zero-ADB flow verified on Mi TV)
