@@ -18,6 +18,9 @@
   <img src="https://img.shields.io/badge/Android%20TV-API%2021%2B-0F172A?style=flat-square" alt="Android TV API 21+" />
   <img src="https://img.shields.io/badge/Network-100%25%20Offline-22C55E?style=flat-square" alt="100% Offline" />
   <img src="https://img.shields.io/badge/APK%20Size-~170%20KB-38BDF8?style=flat-square" alt="APK Size ~170 KB" />
+  <a href="https://aftv.news/8514934+">
+    <img src="https://img.shields.io/badge/Downloader%20Code-8514934-F59E0B?style=flat-square" alt="AFTVnews Downloader Code 8514934" />
+  </a>
 </p>
 
 ---
@@ -59,8 +62,9 @@ KidsMod avoids heavyweight frameworks to keep RAM usage negligible and the relea
 
 ### Option 1: Downloader by AFTVnews (Easiest on Android TV / Fire TV)
 1. Install **Downloader by AFTVnews** from the Google Play Store (Android TV) or Amazon Appstore (Fire TV).
-2. Open Downloader and enter either the short code or the permanent latest APK URL:
-   - **Downloader Code:** `<AFTVNEWS_CODE>`
+2. Open Downloader and enter the permanent code **`8514934`** (or the short/direct URL):
+   - **Downloader Code:** `8514934`
+   - **Short URL:** `https://aftv.news/8514934` ([link info](https://aftv.news/8514934+))
    - **Direct URL (always latest):**
      ```text
      https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk

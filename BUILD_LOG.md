@@ -163,7 +163,8 @@
 - Direct APK Download URLs:
   - Versioned: https://github.com/ghanasyampb/KidsMod/releases/download/v1.0.0/KidsMod-v1.0.0.apk
   - Permanent Latest (AFTVnews Downloader): https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk
-- **Release Reminder:** Always upload a copy of the signed release APK named `KidsMod-tv.apk` on every future GitHub Release (alongside `KidsMod-vX.Y.Z.apk`) so the permanent `/releases/latest/download/KidsMod-tv.apk` URL and AFTVnews Downloader short code never break.
+- Permanent AFTVnews Downloader Code: `8514934` (`https://aftv.news/8514934`, info: `https://aftv.news/8514934+`) → `https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk`
+- **Release Reminder:** Always upload a copy of the signed release APK named `KidsMod-tv.apk` on every future GitHub Release (alongside `KidsMod-vX.Y.Z.apk`) so the permanent `/releases/latest/download/KidsMod-tv.apk` URL and AFTVnews Downloader code `8514934` never break.
 - Signed APK SHA-256: `cda77a3c1c69001cb7b7bf8f792d4b499f0f6ad0b71db0954ba26be995869811`
 - Final `applicationId`: `io.github.ghanasyampb.kidsmod` (with `namespace = "com.kidsmod.tv"` and merged manifest verified: `package="io.github.ghanasyampb.kidsmod"`, `com.kidsmod.tv.KidHomeAlias`, zero `INTERNET` permission)
 - Local Keystore Path (keep backed up, outside Git): `E:\Backup\Python\KidsMod-keystore\kidsmod-release.jks` (referenced via local gitignored `keystore.properties`; never committed)
