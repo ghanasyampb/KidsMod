@@ -175,3 +175,35 @@
   - Repository includes MIT `LICENSE`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, GitHub issue templates, and complete `fastlane/metadata/android/en-US/` metadata + 512×512 `images/icon.png`.
   - `dependenciesInfo` is disabled (`includeInApk = false`, `includeInBundle = false`) and `assembleRelease` builds cleanly unsigned when no keystore is configured.
   - Ready to open an RFP / Merge Request against `fdroid/fdroiddata` pointing to tag `v1.0.0` (`versionCode: 1`, `versionName: 1.0.0`, `applicationId: io.github.ghanasyampb.kidsmod`).
+
+---
+
+### v1.1.0 (versionCode 2) — Version Badge & Mi TV Release Build
+- Status: Built & Installed on Mi TV (awaiting on-device confirmation before committing/pushing)
+- Files modified:
+  - `app/build.gradle.kts`: Bumped `versionCode = 2`, `versionName = "1.1.0"`.
+  - `app/src/main/java/com/kidsmod/tv/gate/ParentalGateActivity.kt` & `app/src/main/res/layout/activity_parental_gate.xml`: Added `formatAppVersion()` reading `PackageManager.getPackageInfo` (API 21–35 compatible) and displayed `v1.1.0 (2)` (`tvVersionBadge`) in the top-right corner within the 32dp overscan safe area.
+  - `app/src/main/java/com/kidsmod/tv/setup/SetupActivity.kt` & `app/src/main/res/layout/activity_setup.xml`: Displayed `v1.1.0 (2)` (`tvVersionBadge`) in the top bar next to `KidsMod Setup`.
+- Build & Device Verification:
+  - Release build (`.\gradlew.bat assembleRelease`): PASSED (`BUILD SUCCESSFUL`)
+  - Release APK size: **178,481 bytes (174.3 KB / 0.170 MB)**
+  - ADB connect & install (`192.168.220.12:5555`): PASSED (`connected to 192.168.220.12:5555` → `Performing Streamed Install` → `Success`)
+  - Installed version verification (`dumpsys package io.github.ghanasyampb.kidsmod | findstr versionName`): Confirmed `versionName=1.1.0`
+
+---
+
+### v1.1.1 (versionCode 3) — Universal Android TV Accessibility Settings Fix (Mi TV Stub Bypass)
+- Status: Built & Installed on Mi TV (awaiting on-device confirmation before committing/pushing)
+- Mi TV (`192.168.220.12:5555`, Android TV 9 / API 28) ADB Findings:
+  - `cmd package resolve-activity -a android.settings.ACCESSIBILITY_SETTINGS` resolved to `com.google.android.tv.frameworkpackagestubs/.Stubs$SettingsStub` (`/system/app/FrameworkPackageStubs/FrameworkPackageStubs.apk`), which displays *"You don't have an app that can do this"*.
+  - `dumpsys package com.android.tv.settings` + `TvSettings.apk` inspection confirmed Mi TV's Android TV 9 `com.android.tv.settings` has **no** standalone exported `AccessibilityActivity`; Accessibility is hosted as `AccessibilityFragment` inside `com.android.tv.settings/.MainSettings`.
+  - `Settings.ACTION_SETTINGS` cleanly resolves to and launches `com.android.tv.settings/.MainSettings` (`exported=true`, verified via `am start` + `dumpsys window windows`).
+- Files modified:
+  - `app/src/main/java/com/kidsmod/tv/setup/SetupActivity.kt`: Updated `openAccessibilitySettings()` to (1) probe known direct exported Android TV / AOSP Accessibility components first (`com.android.tv.settings/.accessibility.AccessibilityActivity`, `.system.AccessibilityActivity`, `.device.AccessibilityActivity`, `com.android.settings/.Settings$AccessibilitySettingsActivity`) verifying `resolveActivity` + `activityInfo.exported` + non-stub, (2) only launch `Settings.ACTION_ACCESSIBILITY_SETTINGS` if its resolved activity is exported and does not contain `Stub`, `NotSupported`, `Unsupported`, `Fallback`, or `frameworkpackagestubs`, and (3) fall back cleanly to `Settings.ACTION_SETTINGS` (or `com.android.tv.settings/.MainSettings`) with a clear `Toast.LENGTH_LONG` guide.
+  - `app/src/main/res/values/strings.xml`: Updated `setup_perm_accessibility_fallback_toast` to `"Open Device Preferences → Accessibility → KidsMod → Turn ON"`.
+  - `app/build.gradle.kts`: Bumped `versionCode = 3`, `versionName = "1.1.1"`.
+- Build & Device Verification:
+  - Release build (`.\gradlew.bat assembleRelease`): PASSED (`BUILD SUCCESSFUL`)
+  - Release APK size: **179,118 bytes (174.9 KB / 0.171 MB)**
+  - ADB install (`192.168.220.12:5555`): PASSED (`Performing Streamed Install` → `Success`)
+  - Installed version verification (`dumpsys package io.github.ghanasyampb.kidsmod`): Confirmed `versionCode=3`, `versionName=1.1.1`

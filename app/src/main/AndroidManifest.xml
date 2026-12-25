@@ -74,7 +74,21 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Foreground Watchdog Service (1000ms Handler + UsageStatsManager) -->
+        <!-- Lightweight Accessibility Service (Zero-ADB Escape Detection + Overlay) -->
+        <service
+            android:name=".service.KioskAccessibilityService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/kiosk_accessibility_config" />
+        </service>
+
+        <!-- Foreground Watchdog Service (Legacy Fallback when Accessibility is Disabled) -->
         <service
             android:name=".service.KioskWatchdogService"
             android:exported="false"

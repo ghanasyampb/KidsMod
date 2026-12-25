@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.kidsmod.tv.R
 import com.kidsmod.tv.data.PrefsStore
 import com.kidsmod.tv.gate.ParentalGateActivity
+import com.kidsmod.tv.service.KioskAccessibilityService
 import com.kidsmod.tv.service.KioskWatchdogService
 
 class KidLauncherActivity : Activity() {
@@ -97,14 +98,15 @@ class KidLauncherActivity : Activity() {
         super.onResume()
         if (!prefsStore.isKidModeActive) {
             setHomeAliasEnabled(this, false)
+            KioskAccessibilityService.syncSessionState(this)
             KioskWatchdogService.stop(this)
             finish()
             return
         }
 
         isForeground = true
-        // Self-healing restart if low-RAM TV OS killed the watchdog service.
-        KioskWatchdogService.start(this)
+        // Self-healing sync: wake Accessibility timer or start legacy fallback if enabled.
+        KioskWatchdogService.startFallbackIfNeeded(this)
 
         val currentAllowlist = prefsStore.allowlistedPackages
         if (loadedAllowlist != currentAllowlist || appAdapter.itemCount == 0) {
@@ -250,6 +252,7 @@ class KidLauncherActivity : Activity() {
 
         fun exitKidMode(context: Context) {
             PrefsStore(context).endSession()
+            KioskAccessibilityService.syncSessionState(context)
             KioskWatchdogService.stop(context)
             setHomeAliasEnabled(context, false)
 

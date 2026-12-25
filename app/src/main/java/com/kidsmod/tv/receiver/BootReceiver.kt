@@ -22,7 +22,7 @@ class BootReceiver : BroadcastReceiver() {
         }
 
         runCatching { KidLauncherActivity.setHomeAliasEnabled(context, true) }
-        runCatching { KioskWatchdogService.start(context) }
+        runCatching { KioskWatchdogService.startFallbackIfNeeded(context) }
         runCatching { KidLauncherActivity.launch(context) }
     }
 

@@ -3,6 +3,8 @@ package com.kidsmod.tv.gate
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -77,6 +79,7 @@ class ParentalGateActivity : Activity() {
         tvAnswerInput = findViewById(R.id.tvAnswerInput)
         tvGateFeedback = findViewById(R.id.tvGateFeedback)
         tvGateHint = findViewById(R.id.tvGateHint)
+        findViewById<TextView>(R.id.tvVersionBadge).text = formatAppVersion(this)
 
         configureHeader(tvTitle, tvSubtitle)
         configureInputMode()
@@ -525,6 +528,29 @@ class ParentalGateActivity : Activity() {
         fun createSetupDpadIntent(context: Context): Intent {
             return Intent(context, ParentalGateActivity::class.java).apply {
                 putExtra(EXTRA_MODE, MODE_SETUP_DPAD)
+            }
+        }
+
+        fun formatAppVersion(context: Context): String {
+            return try {
+                val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    context.packageManager.getPackageInfo(
+                        context.packageName,
+                        PackageManager.PackageInfoFlags.of(0L)
+                    )
+                } else {
+                    @Suppress("DEPRECATION")
+                    context.packageManager.getPackageInfo(context.packageName, 0)
+                }
+                val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    info.longVersionCode
+                } else {
+                    @Suppress("DEPRECATION")
+                    info.versionCode.toLong()
+                }
+                "v${info.versionName ?: "?"} ($code)"
+            } catch (_: Exception) {
+                ""
             }
         }
     }

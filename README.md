@@ -17,7 +17,7 @@
   </a>
   <img src="https://img.shields.io/badge/Android%20TV-API%2021%2B-0F172A?style=flat-square" alt="Android TV API 21+" />
   <img src="https://img.shields.io/badge/Network-100%25%20Offline-22C55E?style=flat-square" alt="100% Offline" />
-  <img src="https://img.shields.io/badge/APK%20Size-~170%20KB-38BDF8?style=flat-square" alt="APK Size ~170 KB" />
+  <img src="https://img.shields.io/badge/APK%20Size-~175%20KB-38BDF8?style=flat-square" alt="APK Size ~175 KB" />
   <a href="https://aftv.news/8514934+">
     <img src="https://img.shields.io/badge/Downloader%20Code-8514934-F59E0B?style=flat-square" alt="AFTVnews Downloader Code 8514934" />
   </a>
@@ -29,10 +29,11 @@
 
 ## Features
 
-- **Zero-Footprint Normal Mode:** When Kid Mode is inactive, `KioskWatchdogService` is stopped, no overlay is attached, and the `CATEGORY_HOME` alias (`KidHomeAlias`) is disabled — your TV behaves 100% normally with no Home-picker prompts.
+- **Zero-ADB Remote-Only Setup:** Enable 1-toggle **Accessibility Protection** (`KioskAccessibilityService`) with just your TV remote on every Android TV — including **Xiaomi Mi TV / Mi Box / PatchWall** (automatically bypasses Mi TV's stubbed Accessibility shortcut). No computer or ADB required!
+- **Zero-Footprint Normal Mode:** When Kid Mode is inactive, the watchdog is stopped, no overlay is attached, and the `CATEGORY_HOME` alias (`KidHomeAlias`) is disabled — your TV behaves 100% normally with no Home-picker prompts.
 - **Allowlist-Only 10-Foot Launcher:** Clean D-pad app grid displaying only parent-approved apps, with `32dp` HDMI overscan safe-area margins and smooth `1.05x` focus scaling.
-- **Floating Countdown Pill:** `FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCHABLE` overlay that never steals D-pad focus from video players or games, featuring **60-second OLED burn-in pixel shifting** and zero-churn text caching.
-- **Fast Escape-Vector Watchdog:** 350ms `UsageStatsManager` watchdog that immediately snaps back to Kid Launcher if a child presses **Home**, **Settings**, **Google Assistant**, or OEM hardware buttons (**Netflix**, **Prime Video**, **PatchWall**).
+- **Floating Countdown Pill:** `FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCHABLE` overlay (`TYPE_ACCESSIBILITY_OVERLAY` on API 22+, with `SYSTEM_ALERT_WINDOW` fallback) that never steals D-pad focus from video players or games, featuring **60-second OLED burn-in pixel shifting** and zero-churn text caching.
+- **Instant Escape-Vector Defense:** Event-driven Accessibility monitor (plus optional 350ms `UsageStatsManager` fallback) that immediately snaps back to Kid Launcher if a child presses **Home**, **Settings**, **Google Assistant**, or OEM hardware buttons (**Netflix**, **Prime Video**, **PatchWall**).
 - **Power-Unplug & Reboot Survival:** Single-write `endTimestamp` stored in Direct-Boot-safe Device-Protected Storage (zero periodic disk writes), with RTC cold-boot rollback protection and automatic lock recovery via `BootReceiver`.
 - **100% Offline & Private:** Zero `INTERNET` permission, zero analytics, zero telemetry.
 
@@ -48,7 +49,7 @@ KidsMod protects both **Setup entry** and **Kid Mode exit** using your choice of
 
 ## Zero-Bloat Architecture
 
-KidsMod avoids heavyweight frameworks to keep RAM usage negligible and the release APK around **~170 KB**:
+KidsMod avoids heavyweight frameworks to keep RAM usage negligible and the release APK around **~175 KB**:
 
 | Concern | KidsMod Implementation | Avoided Bloat |
 | :--- | :--- | :--- |
@@ -74,12 +75,12 @@ KidsMod avoids heavyweight frameworks to keep RAM usage negligible and the relea
 > **Note:** Fire TV users may need the **Downloader Browser Plugin** installed for direct URL downloads.
 
 ### Option 2: Direct APK Download
-Download `KidsMod-tv.apk` (permanent latest filename) or `KidsMod-v1.0.0.apk` from the [GitHub Releases](https://github.com/ghanasyampb/KidsMod/releases/latest) page and sideload it onto your Android TV.
+Download `KidsMod-tv.apk` (permanent latest filename) or `KidsMod-v1.1.1.apk` from the [GitHub Releases](https://github.com/ghanasyampb/KidsMod/releases/latest) page and sideload it onto your Android TV.
 
 ### Option 3: Install via ADB
 ```bash
 adb connect <TV_IP>:5555
-adb install -r KidsMod-v1.0.0.apk
+adb install -r KidsMod-v1.1.1.apk
 ```
 
 ### Option 4: Obtainium (Automatic Updates)
@@ -90,15 +91,27 @@ adb install -r KidsMod-v1.0.0.apk
    ```
 3. Obtainium automatically tracks GitHub Releases and installs signed `KidsMod-v*.apk` updates.
 
-## Mi Box / Android TV `appops` Setup
+## Zero-ADB Remote-Only Setup (Recommended)
 
-Many Android TV builds (especially **Xiaomi Mi Box 3 / Mi Box 4K / PatchWall**) hide **Display over other apps** and **Usage access** in TV Settings. Grant both permissions in two seconds via ADB:
+KidsMod works **100% with your TV remote — no PC, USB cable, or ADB required** on every Android TV, including **Xiaomi Mi TV / Mi Box 3 / Mi Box 4K / PatchWall**:
+
+1. Open **KidsMod** and pass the Parental Gate to enter **Setup**.
+2. Select **Enable Accessibility Protection** from the setup banner.
+   - On standard Android TV / Google TV, KidsMod opens the Accessibility screen directly — select **KidsMod** and turn it **ON**.
+   - On **Xiaomi Mi TV / Android TV 9** (where the OEM stubs out the direct Accessibility intent), KidsMod automatically bypasses the broken stub, opens TV Settings, and guides you: **Device Preferences → Accessibility → KidsMod → Turn ON**.
+3. Return to KidsMod, pick your allowlisted apps and timer duration, and select **Start Kid Mode**.
+
+That single toggle powers **both** instant escape-vector blocking and the floating countdown overlay (`TYPE_ACCESSIBILITY_OVERLAY`) with zero extra permissions.
+
+### Optional Legacy Fallback (ADB `appops`)
+
+If you prefer not to enable Accessibility (or are running Android 5.0 / API 21), KidsMod also supports its legacy `UsageStatsManager` + `SYSTEM_ALERT_WINDOW` watchdog. On Android TV builds that hide those toggles in TV Settings, you can grant them via ADB:
 
 ```bash
-# Allow UsageStatsManager (Foreground Watchdog)
+# Allow UsageStatsManager (Legacy Foreground Watchdog)
 adb shell appops set io.github.ghanasyampb.kidsmod GET_USAGE_STATS allow
 
-# Allow System Alert Window (Floating Countdown Pill)
+# Allow System Alert Window (Legacy Floating Countdown Pill)
 adb shell appops set io.github.ghanasyampb.kidsmod SYSTEM_ALERT_WINDOW allow
 ```
 

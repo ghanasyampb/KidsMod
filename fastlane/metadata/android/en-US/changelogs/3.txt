@@ -1,0 +1,5 @@
+Zero-ADB Remote-Only Setup (v1.1.1):
+- 1-toggle Accessibility protection powers both instant escape blocking and the floating countdown pill with just your TV remote — no PC or ADB needed
+- Universal Android TV Accessibility Settings launcher that automatically bypasses Mi TV / Android TV 9 stubbed intents and guides you straight to the toggle
+- Subtle version badge in Parental Gate and Setup screens
+- Legacy UsageStatsManager + overlay watchdog remains available as an optional fallback

@@ -31,6 +31,9 @@
     <string name="gate_dpad_mismatch">Sequences did not match — start over</string>
     <string name="gate_adb_reset_hint">Forgot lock? adb shell pm clear %1$s</string>
 
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_description">Detects unauthorized apps and displays the screen-time countdown during Kid Mode. Does not read screen content.</string>
+
     <!-- Setup Screen -->
     <string name="setup_title">KidsMod Setup</string>
     <string name="setup_duration_label">Session Duration</string>
@@ -45,12 +48,11 @@
     <string name="setup_apps_label">Allowed Apps</string>
     <string name="setup_start_kid_mode">Start Kid Mode</string>
     <string name="setup_no_apps_selected">Select at least one app first</string>
-    <string name="setup_perm_overlay_missing">Overlay permission missing</string>
-    <string name="setup_perm_usage_missing">Usage access missing</string>
-    <string name="setup_perm_all_ok">Permissions ready</string>
-    <string name="setup_perm_grant_overlay">Grant Overlay</string>
-    <string name="setup_perm_grant_usage">Grant Usage</string>
-    <string name="setup_perm_adb_hint">Mi Box ADB: appops set %1$s GET_USAGE_STATS / SYSTEM_ALERT_WINDOW allow</string>
+    <string name="setup_perm_protection_active">KidsMod Protection active</string>
+    <string name="setup_perm_legacy_ok">Legacy protection active • Optional: enable Accessibility</string>
+    <string name="setup_perm_accessibility_hint">Open Accessibility → KidsMod → Turn ON</string>
+    <string name="setup_perm_enable_protection">Enable KidsMod Protection</string>
+    <string name="setup_perm_accessibility_fallback_toast">Open Device Preferences → Accessibility → KidsMod → Turn ON</string>
 
     <!-- Kid Launcher -->
     <string name="launcher_title">Kids TV</string>

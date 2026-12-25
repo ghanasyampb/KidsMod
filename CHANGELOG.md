@@ -5,6 +5,18 @@ All notable changes to **KidsMod** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-26
+
+### Added
+- **Zero-ADB Remote-Only Setup (`KioskAccessibilityService`):** 1-toggle Accessibility protection powers both instant event-driven escape blocking (`TYPE_WINDOW_STATE_CHANGED`) and the floating countdown overlay (`TYPE_ACCESSIBILITY_OVERLAY` on API 22+) using only a TV remote — zero computer or ADB required.
+- **Version Badge:** Displays the current version name and code (e.g., `v1.1.1 (3)`) in the top-right corner of the Parental Gate and Setup screens within the `32dp` overscan safe area.
+
+### Fixed
+- **Universal Android TV Accessibility Settings Launch (Mi TV Stub Bypass):** Probes exported Android TV / AOSP Accessibility activities first, detects and skips OEM stub handlers (such as `com.google.android.tv.frameworkpackagestubs/.Stubs$SettingsStub` on Xiaomi Mi TV / Android TV 9), and falls back cleanly to `Settings.ACTION_SETTINGS` with an on-screen navigation guide (`Open Device Preferences → Accessibility → KidsMod → Turn ON`).
+
+### Changed
+- `KioskWatchdogService` (`UsageStatsManager` + `SYSTEM_ALERT_WINDOW`) automatically yields when `KioskAccessibilityService` is active and remains available as an optional legacy fallback.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added

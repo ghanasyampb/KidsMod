@@ -23,6 +23,7 @@ import com.kidsmod.tv.gate.ParentalGateActivity
 import com.kidsmod.tv.launcher.InstalledAppsLoader
 import com.kidsmod.tv.launcher.KidLauncherActivity
 import com.kidsmod.tv.overlay.CountdownOverlayManager
+import com.kidsmod.tv.setup.SetupActivity
 
 class KioskWatchdogService : Service() {
 
@@ -57,7 +58,7 @@ class KioskWatchdogService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         promoteToForeground()
-        if (!prefsStore.isKidModeActive) {
+        if (!prefsStore.isKidModeActive || KioskAccessibilityService.isRunning) {
             overlayManager.hide()
             stopSelf()
             return START_NOT_STICKY
@@ -81,7 +82,7 @@ class KioskWatchdogService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     private fun runWatchdogCycle() {
-        if (!prefsStore.isKidModeActive) {
+        if (!prefsStore.isKidModeActive || KioskAccessibilityService.isRunning) {
             isTicking = false
             overlayManager.hide()
             stopSelf()
@@ -228,6 +229,19 @@ class KioskWatchdogService : Service() {
         private const val WARNING_THRESHOLD_MS = 60_000L
 
         private val NEVER_ALLOW_PACKAGES = InstalledAppsLoader.EXCLUDED_PACKAGES
+
+        fun startFallbackIfNeeded(context: Context) {
+            KioskAccessibilityService.syncSessionState(context)
+            if (KioskAccessibilityService.isEnabled(context)) {
+                stop(context)
+                return
+            }
+            val hasLegacyPermissions = SetupActivity.hasOverlayPermission(context) ||
+                SetupActivity.hasUsageStatsPermission(context)
+            if (hasLegacyPermissions) {
+                start(context)
+            }
+        }
 
         fun start(context: Context) {
             val intent = Intent(context, KioskWatchdogService::class.java)

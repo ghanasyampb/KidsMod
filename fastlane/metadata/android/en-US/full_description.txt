@@ -1,6 +1,7 @@
 KidsMod is an ultra-lightweight, 100% offline Kids Kiosk Launcher & Screen-Time Sandbox built specifically for Android TV and low-RAM TV boxes (including Xiaomi Mi Box 3 / Mi Box 4K / PatchWall).
 
 Key Features:
+- Zero-ADB Remote-Only Setup: Enable 1-toggle Accessibility protection with just your TV remote on every Android TV (including Xiaomi Mi TV / Mi Box / PatchWall) — no computer or ADB required.
 - Zero-Footprint Normal Mode: When Kid Mode is off, KidsMod runs zero background services, zero overlays, and disables its Home launcher alias so your TV behaves completely normally.
 - Allowlist-Only Kid Launcher: Pick only the apps your kids are allowed to open and set a session timer (15 to 90 minutes).
 - 3 Parental Lock Modes: Protect entry and exit with Worded Math (default), a 4-6 digit Parent PIN, or an Invisible D-Pad Sequence (neutral dots only — prevents shoulder-surfing), with a 30-second lockout after 5 wrong attempts.

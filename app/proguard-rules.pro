@@ -4,6 +4,7 @@
 -keep class com.kidsmod.tv.gate.ParentalGateActivity
 -keep class com.kidsmod.tv.setup.SetupActivity
 -keep class com.kidsmod.tv.launcher.KidLauncherActivity
+-keep class com.kidsmod.tv.service.KioskAccessibilityService
 -keep class com.kidsmod.tv.service.KioskWatchdogService
 -keep class com.kidsmod.tv.receiver.BootReceiver
 

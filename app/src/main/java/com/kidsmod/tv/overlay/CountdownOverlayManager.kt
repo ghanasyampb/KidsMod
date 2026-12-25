@@ -13,7 +13,10 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.kidsmod.tv.R
 
-class CountdownOverlayManager(private val context: Context) {
+class CountdownOverlayManager(
+    private val context: Context,
+    private val useAccessibilityOverlay: Boolean = false
+) {
 
     private val windowManager =
         context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager
@@ -23,7 +26,7 @@ class CountdownOverlayManager(private val context: Context) {
     private val layoutParams = WindowManager.LayoutParams(
         WindowManager.LayoutParams.WRAP_CONTENT,
         WindowManager.LayoutParams.WRAP_CONTENT,
-        overlayWindowType(),
+        overlayWindowType(useAccessibilityOverlay),
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
             WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
@@ -100,6 +103,9 @@ class CountdownOverlayManager(private val context: Context) {
     }
 
     private fun hasOverlayPermission(): Boolean {
+        if (useAccessibilityOverlay && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) {
+            return true
+        }
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(context)
     }
 
@@ -134,7 +140,10 @@ class CountdownOverlayManager(private val context: Context) {
             -4 to 1
         )
 
-        private fun overlayWindowType(): Int {
+        private fun overlayWindowType(useAccessibilityOverlay: Boolean): Int {
+            if (useAccessibilityOverlay && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) {
+                return WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+            }
             return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
             } else {

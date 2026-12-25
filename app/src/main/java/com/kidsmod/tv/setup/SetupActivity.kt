@@ -2,10 +2,11 @@ package com.kidsmod.tv.setup
 
 import android.app.Activity
 import android.app.AppOpsManager
-import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -25,14 +26,14 @@ import com.kidsmod.tv.gate.ParentalGateActivity
 import com.kidsmod.tv.launcher.AppAdapter
 import com.kidsmod.tv.launcher.InstalledAppsLoader
 import com.kidsmod.tv.launcher.KidLauncherActivity
+import com.kidsmod.tv.service.KioskAccessibilityService
 import com.kidsmod.tv.service.KioskWatchdogService
 
 class SetupActivity : Activity() {
 
     private lateinit var prefsStore: PrefsStore
     private lateinit var tvPermissionStatus: TextView
-    private lateinit var btnGrantOverlay: Button
-    private lateinit var btnGrantUsage: Button
+    private lateinit var btnEnableProtection: Button
     private lateinit var tvAppsHeader: TextView
     private lateinit var tvGateResetHint: TextView
     private lateinit var appAdapter: AppAdapter
@@ -50,14 +51,20 @@ class SetupActivity : Activity() {
         selectedDurationMs = prefsStore.sessionDurationMs
 
         tvPermissionStatus = findViewById(R.id.tvPermissionStatus)
-        btnGrantOverlay = findViewById(R.id.btnGrantOverlay)
-        btnGrantUsage = findViewById(R.id.btnGrantUsage)
+        btnEnableProtection = findViewById(R.id.btnEnableProtection)
         tvAppsHeader = findViewById(R.id.tvAppsHeader)
         tvGateResetHint = findViewById(R.id.tvGateResetHint)
         tvGateResetHint.text = getString(R.string.setup_lock_adb_reset, packageName)
+        findViewById<TextView>(R.id.tvVersionBadge).text =
+            ParentalGateActivity.formatAppVersion(this)
 
-        btnGrantOverlay.setOnClickListener { openOverlaySettings() }
-        btnGrantUsage.setOnClickListener { openUsageAccessSettings() }
+        btnEnableProtection.apply {
+            setOnFocusChangeListener { view, hasFocus ->
+                val scale = if (hasFocus) 1.05f else 1.0f
+                view.animate().scaleX(scale).scaleY(scale).setDuration(100L).start()
+            }
+            setOnClickListener { openAccessibilitySettings() }
+        }
 
         setupDurationButtons()
         setupGateModeButtons()
@@ -231,72 +238,135 @@ class SetupActivity : Activity() {
         }
         prefsStore.startSession(selectedPackages, selectedDurationMs)
         KidLauncherActivity.setHomeAliasEnabled(this, true)
-        KioskWatchdogService.start(this)
+        KioskWatchdogService.startFallbackIfNeeded(this)
         KidLauncherActivity.launch(this)
         finish()
     }
 
     private fun refreshPermissionBanner() {
-        val hasOverlay = hasOverlayPermission(this)
-        val hasUsage = hasUsageStatsPermission(this)
-
-        btnGrantOverlay.visibility = if (hasOverlay) View.GONE else View.VISIBLE
-        btnGrantUsage.visibility = if (hasUsage) View.GONE else View.VISIBLE
+        val accessibilityEnabled = KioskAccessibilityService.isEnabled(this)
+        val legacyReady = hasOverlayPermission(this) && hasUsageStatsPermission(this)
 
         when {
-            hasOverlay && hasUsage -> {
-                tvPermissionStatus.setText(R.string.setup_perm_all_ok)
+            accessibilityEnabled -> {
+                btnEnableProtection.visibility = View.GONE
+                tvPermissionStatus.setText(R.string.setup_perm_protection_active)
                 tvPermissionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_success))
             }
-            !hasOverlay && !hasUsage -> {
-                tvPermissionStatus.text = getString(R.string.setup_perm_overlay_missing) +
-                    " • " + getString(R.string.setup_perm_usage_missing)
-                tvPermissionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_warning))
-            }
-            !hasOverlay -> {
-                tvPermissionStatus.setText(R.string.setup_perm_overlay_missing)
-                tvPermissionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_warning))
+            legacyReady -> {
+                btnEnableProtection.visibility = View.VISIBLE
+                tvPermissionStatus.setText(R.string.setup_perm_legacy_ok)
+                tvPermissionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_success))
             }
             else -> {
-                tvPermissionStatus.setText(R.string.setup_perm_usage_missing)
+                btnEnableProtection.visibility = View.VISIBLE
+                tvPermissionStatus.setText(R.string.setup_perm_accessibility_hint)
                 tvPermissionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_warning))
             }
         }
     }
 
-    private fun openOverlaySettings() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
-        val intent = Intent(
-            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-            Uri.parse("package:$packageName")
-        )
-        try {
-            startActivity(intent)
-        } catch (_: ActivityNotFoundException) {
+    private fun openAccessibilitySettings() {
+        // 1. Try direct exported Android TV / AOSP Accessibility activities first.
+        for (component in DIRECT_ACCESSIBILITY_COMPONENTS) {
+            val intent = Intent().setComponent(component)
+            if (tryStartSafeActivity(intent, matchDefaultOnly = false)) {
+                return
+            }
+        }
+
+        // 2. Try standard ACTION_ACCESSIBILITY_SETTINGS only if it does not resolve to a TV stub.
+        val accessibilityIntent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+        if (tryStartSafeActivity(accessibilityIntent, matchDefaultOnly = true)) {
+            return
+        }
+
+        // 3. Final fallback: open TV Settings (or MainSettings) with clear navigation guidance.
+        val launchedSettings =
+            tryStartSafeActivity(Intent(Settings.ACTION_SETTINGS), matchDefaultOnly = true) ||
+                tryStartSafeActivity(
+                    Intent().setComponent(TV_MAIN_SETTINGS_COMPONENT),
+                    matchDefaultOnly = false
+                )
+
+        if (launchedSettings || !isFinishing) {
             Toast.makeText(
                 this,
-                getString(R.string.setup_perm_adb_hint, packageName),
+                R.string.setup_perm_accessibility_fallback_toast,
                 Toast.LENGTH_LONG
             ).show()
         }
     }
 
-    private fun openUsageAccessSettings() {
-        val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
-        try {
+    private fun tryStartSafeActivity(intent: Intent, matchDefaultOnly: Boolean): Boolean {
+        val activityInfo = resolveActivityInfo(intent, matchDefaultOnly) ?: return false
+        if (!activityInfo.exported || isStubActivity(activityInfo)) {
+            return false
+        }
+        return try {
             startActivity(intent)
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(
-                this,
-                getString(R.string.setup_perm_adb_hint, packageName),
-                Toast.LENGTH_LONG
-            ).show()
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun resolveActivityInfo(intent: Intent, matchDefaultOnly: Boolean): ActivityInfo? {
+        val flags = if (matchDefaultOnly) PackageManager.MATCH_DEFAULT_ONLY else 0
+        val resolveInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.resolveActivity(intent, PackageManager.ResolveInfoFlags.of(flags.toLong()))
+        } else {
+            @Suppress("DEPRECATION")
+            packageManager.resolveActivity(intent, flags)
+        }
+        return resolveInfo?.activityInfo
+    }
+
+    private fun isStubActivity(activityInfo: ActivityInfo): Boolean {
+        val className = activityInfo.name.orEmpty()
+        val pkgName = activityInfo.packageName.orEmpty()
+        if (pkgName.contains("frameworkpackagestubs", ignoreCase = true)) {
+            return true
+        }
+        return STUB_NAME_MARKERS.any { marker ->
+            className.contains(marker, ignoreCase = true)
         }
     }
 
     companion object {
         private const val GRID_COLUMNS = 4
         private const val REQ_SETUP_GATE = 1001
+
+        private val TV_MAIN_SETTINGS_COMPONENT = ComponentName(
+            "com.android.tv.settings",
+            "com.android.tv.settings.MainSettings"
+        )
+
+        private val DIRECT_ACCESSIBILITY_COMPONENTS = listOf(
+            ComponentName(
+                "com.android.tv.settings",
+                "com.android.tv.settings.accessibility.AccessibilityActivity"
+            ),
+            ComponentName(
+                "com.android.tv.settings",
+                "com.android.tv.settings.system.AccessibilityActivity"
+            ),
+            ComponentName(
+                "com.android.tv.settings",
+                "com.android.tv.settings.device.AccessibilityActivity"
+            ),
+            ComponentName(
+                "com.android.settings",
+                "com.android.settings.Settings\$AccessibilitySettingsActivity"
+            )
+        )
+
+        private val STUB_NAME_MARKERS = listOf(
+            "Stub",
+            "NotSupported",
+            "Unsupported",
+            "Fallback"
+        )
 
         fun hasOverlayPermission(context: Context): Boolean {
             return Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
