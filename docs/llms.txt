@@ -1,0 +1,59 @@
+# KidsMod
+
+> Free, 100% offline, open-source parental controls and screen-time kiosk launcher for Android TV (MIT License, ~175 KB APK, zero ads, zero trackers, zero ADB required).
+
+## Verified Facts
+- **Title:** KidsMod – Free Offline Parental Controls for Android TV
+- **Current Release:** `v1.1.2` (`versionCode = 4`, released 2026-12-26)
+- **License:** MIT License
+- **Package ID:** `io.github.ghanasyampb.kidsmod`
+- **APK Size:** `174.9 KB` signed APK (`165.3 KB` unsigned F-Droid build)
+- **Target Platform:** Android TV & AOSP TV boxes (`minSdk = 21`, `targetSdk = 35`, D-pad remote)
+- **Signed APK SHA-256 (`v1.1.2`):** `32575484085edd3c6b754907a0d3aebf6cccf69caf80023d2644b6ff2a73c720`
+- **Permanent APK Download:** https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk
+- **AFTVnews Downloader Code:** `8514934` (https://aftv.news/8514934)
+- **Latest Release Page:** https://github.com/ghanasyampb/KidsMod/releases/latest
+- **Source Code:** https://github.com/ghanasyampb/KidsMod
+
+## Key Features
+- **Zero-ADB Remote-Only Setup:** Single Accessibility toggle powers instant escape-vector blocking and the floating countdown overlay (`TYPE_ACCESSIBILITY_OVERLAY`) using only a TV remote. Includes automatic stub bypass for Xiaomi Mi TV / Android TV 9.
+- **Zero-Footprint Normal Mode:** When Kid Mode is inactive, no background service runs, no overlay attaches, and the `CATEGORY_HOME` alias (`KidHomeAlias`) stays disabled.
+- **Allowlist-Only 10-Foot Launcher:** Displays only parent-approved apps within `32dp` HDMI overscan safe-area margins with smooth `1.05x` D-pad focus scaling.
+- **Floating Countdown Pill:** Non-focusable, non-touchable timer overlay with 60-second OLED burn-in pixel shifting and zero-churn text caching during 4K playback.
+- **Power-Unplug & Reboot Survival:** Single-write `endTimestamp` in Direct-Boot-safe Device-Protected Storage with RTC rollback protection and `BootReceiver` recovery.
+- **3 Parental Lock Modes** (with a persisted 30-second lockout after 5 wrong attempts):
+  - **Worded Math (default):** Randomized English-word arithmetic with 2-digit answers on a 3×4 D-pad keypad.
+  - **Parent PIN:** 4–6 digit PIN hashed with SHA-256 (constant-time verified) and masked as bullets.
+  - **Invisible D-Pad Sequence:** 4–8 directional presses displaying only neutral filled dots (`●`) to prevent shoulder-surfing.
+
+## Privacy & Permissions
+- **No `INTERNET` permission:** 100% offline, zero analytics, zero telemetry, zero ads, zero subscriptions, zero cloud accounts.
+- **`AccessibilityService` (`KioskAccessibilityService`):** Configured with `canRetrieveWindowContent="false"` and `typeWindowStateChanged` only — never reads screen text, keystrokes, or passwords.
+- **`QUERY_ALL_PACKAGES`:** Strictly local, to list installed TV/Android apps in the parent allowlist picker.
+- **Manifest audit:** https://github.com/ghanasyampb/KidsMod/blob/main/app/src/main/AndroidManifest.xml
+- **Accessibility XML audit:** https://github.com/ghanasyampb/KidsMod/blob/main/app/src/main/res/xml/kiosk_accessibility_config.xml
+
+## Installation & Play Protect Note
+1. Install **Downloader by AFTVnews** on Android TV or Fire TV, enter code **`8514934`**, and install `KidsMod-tv.apk`.
+2. **Google Play Protect note (India / Google TV):** On builds with Enhanced Fraud Protection, Play Protect may block sideloaded APKs declaring an Accessibility Service even when 100% offline. Temporarily turn off *Scan apps with Play Protect* in Play Store → Profile → Play Protect → Settings, install KidsMod, then turn Play Protect back on.
+3. Open KidsMod, pass the Parental Gate, choose **Enable Accessibility Protection**, and turn **KidsMod** ON. On Xiaomi Mi TV / Android TV 9, navigate to **Device Preferences → Accessibility → KidsMod → Turn ON**.
+4. Also installable via direct APK, Obtainium (`https://github.com/ghanasyampb/KidsMod`), or optional ADB (`https://github.com/ghanasyampb/KidsMod/blob/main/docs/adb-commands.md`).
+
+## Verified TV Compatibility
+- **Xiaomi Mi TV (Android TV 9):** Verified — zero-ADB remote setup and automatic Mi TV Accessibility stub bypass.
+- **iFFALCON TV (Android TV 11+):** Verified — zero-ADB setup and steady floating countdown pill in `v1.1.2`.
+- **Needs Community Testing:** Sony Bravia, TCL, Xiaomi Mi Box 3 / Mi Box S 4K, Amazon Fire TV / Fire Stick, Nvidia Shield TV, Hisense, Onn 4K / 4K Pro, Chromecast with Google TV. Report results at https://github.com/ghanasyampb/KidsMod/issues/new?template=device_report.md.
+
+## Known Limitations
+- Home button may show a ~4–5 second OS `stopAppSwitches` snap-back delay when KidsMod is not set as the default Home app.
+- Google Play Protect Enhanced Fraud Protection may prompt during sideloading in certain regions (e.g., India).
+- Cannot block physical TV HDMI input switching or Android OS Safe Mode (standard non-root Android limits).
+- A forgotten Parent PIN or D-Pad Sequence can be reset via `adb shell pm clear io.github.ghanasyampb.kidsmod` or by uninstalling and reinstalling.
+
+## Links
+- Website: https://ghanasyampb.github.io/KidsMod/
+- GitHub Repository: https://github.com/ghanasyampb/KidsMod
+- Releases: https://github.com/ghanasyampb/KidsMod/releases/latest
+- Changelog: https://github.com/ghanasyampb/KidsMod/blob/main/CHANGELOG.md
+- ADB Commands: https://github.com/ghanasyampb/KidsMod/blob/main/docs/adb-commands.md
+- TV Compatibility Report: https://github.com/ghanasyampb/KidsMod/issues/new?template=device_report.md

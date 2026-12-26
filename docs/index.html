@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KidsMod – Free Offline Parental Controls for Android TV</title>
+  <meta name="description" content="Free, 100% offline open-source parental controls and screen-time kiosk for Android TV. ~175 KB APK, zero ads, zero trackers, and zero-ADB TV remote setup.">
+  <link rel="canonical" href="https://ghanasyampb.github.io/KidsMod/">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KidsMod – Free Offline Parental Controls for Android TV">
+  <meta property="og:description" content="Free, 100% offline open-source parental controls and screen-time kiosk for Android TV. ~175 KB APK, zero ads, zero trackers, and zero-ADB TV remote setup.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ghanasyampb.github.io/KidsMod/">
+  <meta property="og:image" content="https://ghanasyampb.github.io/KidsMod/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KidsMod – Free Offline Parental Controls for Android TV with Downloader code 8514934">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KidsMod – Free Offline Parental Controls for Android TV">
+  <meta name="twitter:description" content="Free, 100% offline open-source parental controls and screen-time kiosk for Android TV. ~175 KB APK, zero ads, zero trackers, and zero-ADB TV remote setup.">
+  <meta name="twitter:image" content="https://ghanasyampb.github.io/KidsMod/assets/og-card.png">
+
+  <!-- Structured Data: SoftwareApplication (strictly factual, no ratings/reviews) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KidsMod",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android TV (API 21–35)",
+    "softwareVersion": "1.1.2",
+    "datePublished": "2026-12-26",
+    "license": "https://opensource.org/licenses/MIT",
+    "fileSize": "175KB",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://ghanasyampb.github.io/KidsMod/",
+    "downloadUrl": "https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk",
+    "codeRepository": "https://github.com/ghanasyampb/KidsMod",
+    "description": "Zero-bloat, 100% offline, open-source Kids Kiosk Launcher and screen-time sandbox for Android TV with allowlist-only apps, floating countdown timer, 3 parental lock modes, and zero-ADB remote setup."
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage (matches visible FAQ section verbatim) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are there free parental controls for Android TV without a subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. KidsMod is free, MIT-licensed open-source software with no subscription, no ads, no account signup, and no internet connection required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I set up KidsMod on Xiaomi Mi TV or Mi Box without ADB or a computer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. KidsMod uses a single Accessibility toggle that you enable with your TV remote. On Xiaomi Mi TV (Android TV 9), where the direct Accessibility shortcut is stubbed out by the manufacturer, KidsMod automatically skips the broken stub, opens TV Settings, and guides you to Device Preferences → Accessibility → KidsMod → Turn ON."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does KidsMod enforce screen-time limits offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When you start Kid Mode, KidsMod writes one endTimestamp value to local Device-Protected Storage, shows a non-focusable floating countdown pill over approved apps, blocks escape into unauthorized apps, and displays a full-screen Time's Up lock screen when the timer hits zero — all 100% offline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did Google Play Protect block KidsMod during installation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On newer Google TV and Android TV builds (especially in India and regions with Enhanced Fraud Protection), Play Protect automatically blocks sideloaded APKs that declare an Accessibility Service — even 100% offline open-source apps with zero INTERNET permission. Temporarily turn off Scan apps with Play Protect in Play Store → Profile → Play Protect → Settings, install KidsMod, then turn Play Protect back on."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Kid Mode timer survive a TV reboot or power unplug?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. KidsMod saves the session end timestamp once in Direct-Boot-safe Device-Protected Storage. If the TV reboots or loses power, BootReceiver restores the active session or Time's Up lock screen automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I uninstall KidsMod or reset a forgotten Parent PIN or D-Pad Sequence?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can uninstall KidsMod like any normal Android TV app from TV Settings → Apps → KidsMod → Uninstall. To reset a forgotten Parent PIN or Invisible D-Pad Sequence back to Worded Math without uninstalling, run adb shell pm clear io.github.ghanasyampb.kidsmod."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#top">
+        <img src="assets/icon.png" alt="" width="30" height="30">
+        <span>KidsMod</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#compatibility">TVs</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://github.com/ghanasyampb/KidsMod">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-brand-row">
+        <img class="hero-icon" src="assets/icon.png" alt="KidsMod app icon — shield with green play button" width="72" height="72">
+        <span class="version-pill"><span class="dot" aria-hidden="true"></span> v1.1.2 · MIT Open Source</span>
+      </div>
+
+      <h1>KidsMod – Free Offline Parental Controls for Android TV</h1>
+
+      <p class="hero-lead">
+        A tiny, calm <strong>allowlist-only Kid Mode</strong> with a live screen-time countdown timer.
+        Zero subscriptions, zero ads, zero internet permission, and <strong>zero-ADB TV remote setup</strong> —
+        then disappears completely when Kid Mode is off.
+      </p>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk">
+          Download Latest APK (v1.1.2 · 175 KB)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/ghanasyampb/KidsMod">
+          View Source on GitHub
+        </a>
+      </div>
+
+      <div class="downloader-box" role="region" aria-label="AFTVnews Downloader quick code">
+        <span class="downloader-label">Downloader Code:</span>
+        <span class="downloader-code" id="downloader-code">8514934</span>
+        <button class="copy-btn" type="button" data-copy="8514934" aria-label="Copy Downloader code 8514934">Copy Code</button>
+        <a class="downloader-link" href="https://aftv.news/8514934">aftv.news/8514934</a>
+      </div>
+
+      <ul class="hero-meta">
+        <li>Package: <code>io.github.ghanasyampb.kidsmod</code></li>
+        <li>Android TV API 21–35</li>
+        <li>174.9 KB signed APK (165.3 KB F-Droid unsigned)</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. At-a-Glance Summary (GEO Answer Block) -->
+    <section class="section section-alt" aria-labelledby="summary-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="summary-heading">At a Glance</h2>
+          <p>Built in pure Kotlin and standard Android XML views for constrained 2 GB RAM TV boxes without dropping frames during 4K playback.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="stat-value">100% Free</div>
+            <h3>MIT Open Source</h3>
+            <p class="card-muted">No subscription, no ads, no accounts, and F-Droid-ready reproducible unsigned builds.</p>
+          </article>
+
+          <article class="card">
+            <div class="stat-value">0 Bytes Sent</div>
+            <h3>100% Offline</h3>
+            <p class="card-muted">Zero <code>INTERNET</code> permission, zero analytics, and zero cloud telemetry in the APK.</p>
+          </article>
+
+          <article class="card">
+            <div class="stat-value">~175 KB</div>
+            <h3>Zero-Bloat Footprint</h3>
+            <p class="card-muted">174.9 KB signed APK. No Jetpack Compose, no Leanback bloat, no Room or image libraries.</p>
+          </article>
+
+          <article class="card">
+            <div class="stat-value">1 Toggle</div>
+            <h3>Zero-ADB Remote Setup</h3>
+            <p class="card-muted">Enable Accessibility protection with just your TV remote — no PC or USB cable needed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interface Preview (Schematic UI Previews) -->
+    <section class="section" id="preview" aria-labelledby="preview-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="preview-heading">Inside the 10-Foot TV Interface</h2>
+          <p>Every screen uses high-contrast dark surfaces, <code>32dp</code> HDMI overscan safe-area margins, and explicit D-pad navigation with zero touch or soft-keyboard reliance.</p>
+          <span class="preview-note">Schematic UI Preview — matches actual Android TV XML layouts</span>
+        </div>
+
+        <div class="grid-3">
+          <figure class="preview-card">
+            <div class="tv-frame" aria-label="Schematic preview of the KidsMod Parental Gate screen">
+              <div class="tv-topbar">
+                <span class="tv-title">Parent Unlock</span>
+                <span class="tv-version">v1.1.2 (4)</span>
+              </div>
+              <div class="tv-gate-layout">
+                <div>
+                  <div class="tv-muted-row">Solve to enter Setup</div>
+                  <div class="tv-question-box">What is fourteen plus nineteen?</div>
+                  <div class="tv-answer-box">_ _</div>
+                </div>
+                <div class="tv-keypad" aria-hidden="true">
+                  <div class="tv-key">1</div>
+                  <div class="tv-key">2</div>
+                  <div class="tv-key">3</div>
+                  <div class="tv-key">4</div>
+                  <div class="tv-key tv-key-focused">5</div>
+                  <div class="tv-key">6</div>
+                  <div class="tv-key">7</div>
+                  <div class="tv-key">8</div>
+                  <div class="tv-key">9</div>
+                  <div class="tv-key">CLR</div>
+                  <div class="tv-key">0</div>
+                  <div class="tv-key tv-key-ok">OK</div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="preview-caption">
+              <strong>1. Parental Gate</strong> — Closed 3×4 D-pad keypad with Worded Math (default), masked Parent PIN, or Invisible D-Pad Sequence.
+            </figcaption>
+          </figure>
+
+          <figure class="preview-card">
+            <div class="tv-frame" aria-label="Schematic preview of the KidsMod Setup screen">
+              <div class="tv-topbar">
+                <span class="tv-title">KidsMod Setup <span class="tv-version">v1.1.2 (4)</span></span>
+                <span class="tv-btn-sm">Start Kid Mode</span>
+              </div>
+              <div class="tv-banner">
+                <span>Accessibility Protection Active</span>
+                <span>READY</span>
+              </div>
+              <div class="tv-chip-row">
+                <span class="tv-muted-row">Timer:</span>
+                <span class="tv-chip">15m</span>
+                <span class="tv-chip tv-chip-active">30m</span>
+                <span class="tv-chip">45m</span>
+                <span class="tv-chip">60m</span>
+                <span class="tv-chip">90m</span>
+              </div>
+              <div class="tv-chip-row">
+                <span class="tv-muted-row">Lock:</span>
+                <span class="tv-chip tv-chip-active">Math</span>
+                <span class="tv-chip">PIN</span>
+                <span class="tv-chip">D-Pad</span>
+              </div>
+              <div class="tv-grid" aria-hidden="true">
+                <div class="tv-tile tv-tile-selected">Kids App A <span class="tv-check">✓</span></div>
+                <div class="tv-tile tv-tile-selected">Learning B <span class="tv-check">✓</span></div>
+                <div class="tv-tile">TV App C</div>
+              </div>
+            </div>
+            <figcaption class="preview-caption">
+              <strong>2. Setup Screen</strong> — Check protection status, pick 15–90 min timer presets, choose a lock mode, and toggle allowlisted apps.
+            </figcaption>
+          </figure>
+
+          <figure class="preview-card">
+            <div class="tv-frame" aria-label="Schematic preview of the Kid Launcher and floating countdown pill">
+              <div class="tv-topbar">
+                <span class="tv-title">Kid Mode</span>
+                <span class="tv-timer-main">24:18</span>
+              </div>
+              <div class="tv-grid" aria-hidden="true">
+                <div class="tv-tile tv-tile-focused">Kids App A</div>
+                <div class="tv-tile">Learning B</div>
+                <div class="tv-tile">Stories C</div>
+              </div>
+              <div class="tv-overlay-pill" title="Floating countdown pill shown over approved apps">24:18</div>
+            </div>
+            <figcaption class="preview-caption">
+              <strong>3. Kid Launcher + Countdown Pill</strong> — Approved apps only with <code>1.05×</code> focus highlight and a non-focusable pixel-shifting timer pill.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Core Features & 3 Parental Lock Modes -->
+    <section class="section section-alt" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="features-heading">Core Features &amp; 3 Parental Lock Modes</h2>
+          <p>Both entering Setup and exiting Kid Mode are protected by your choice of three D-pad-native locks, with a persisted <strong>30-second lockout after 5 wrong attempts</strong>.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-title">Worded Math <span class="badge badge-sky">Default</span></div>
+            <p class="card-muted">Randomized English-word arithmetic (e.g., <em>"What is fourteen plus nineteen?"</em>) with 2-digit answers on a 3×4 D-pad keypad. Great for toddlers and young kids.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-title">Parent PIN <span class="badge badge-neutral">4–6 Digits</span></div>
+            <p class="card-muted">Hashed locally with SHA-256 (constant-time verified) and displayed as masked bullets (<code>• • • •</code>) on the 3×4 keypad for older kids who can solve math.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-title">Invisible D-Pad Sequence <span class="badge badge-green">Anti-Peek</span></div>
+            <p class="card-muted">4–8 directional presses (<code>Up / Down / Left / Right</code>) showing only neutral filled dots (<code>● ● ● ●</code>) — never arrows — to stop shoulder-surfing.</p>
+          </article>
+        </div>
+
+        <h3 class="sub-heading">Built for Real Living-Room TVs</h3>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Allowlist-Only Kid Launcher</h3>
+            <p class="card-muted">Displays only parent-approved apps on a clean 10-foot D-pad grid with <code>32dp</code> HDMI overscan safe margins and smooth <code>1.05×</code> focus scaling.</p>
+          </article>
+
+          <article class="card">
+            <h3>OLED Burn-In Safe Timer Pill</h3>
+            <p class="card-muted"><code>FLAG_NOT_FOCUSABLE | FLAG_NOT_TOUCHABLE</code> overlay never steals remote focus during playback, shifts pixels every 60 seconds, and caches text to avoid UI churn.</p>
+          </article>
+
+          <article class="card">
+            <h3>Power-Unplug &amp; Reboot Survival</h3>
+            <p class="card-muted">Writes a single <code>endTimestamp</code> once in Direct-Boot-safe Device-Protected Storage (no periodic disk writes), with RTC rollback protection and <code>BootReceiver</code> recovery.</p>
+          </article>
+
+          <article class="card">
+            <h3>Zero-Footprint Normal Mode</h3>
+            <p class="card-muted">When Kid Mode is off, the watchdog stops, no overlay runs, and <code>KidHomeAlias</code> stays disabled — your TV behaves completely normally with no Home-picker prompts.</p>
+          </article>
+        </div>
+
+        <h3 class="sub-heading">Escape-Vector Defense</h3>
+        <ul class="feature-list">
+          <li><strong>Event-driven Accessibility monitor</strong> (plus optional 350ms <code>UsageStatsManager</code> legacy fallback) snaps back to Kid Launcher if a child opens <strong>Home</strong>, <strong>Settings</strong>, <strong>Package Installer</strong>, <strong>Google Assistant</strong>, or OEM remote shortcuts (<strong>Netflix</strong>, <strong>Prime Video</strong>, <strong>PatchWall</strong>).</li>
+          <li><strong>Time's Up lock screen</strong> blocks every app once the countdown reaches zero until a parent solves the gate.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Step-by-Step Installation Guide (No-ADB) -->
+    <section class="section" id="install" aria-labelledby="install-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="install-heading">Installation Guide (No PC or ADB Needed)</h2>
+          <p>Install KidsMod directly on your Android TV or Google TV in under two minutes using your TV remote.</p>
+        </div>
+
+        <article class="card">
+          <h3>Option 1: Downloader by AFTVnews <span class="badge badge-amber">Easiest</span></h3>
+          <ol class="steps-list">
+            <li>Install <strong>Downloader by AFTVnews</strong> from the Google Play Store (Android TV) or Amazon Appstore (Fire TV).</li>
+            <li>Open Downloader and enter permanent code <code>8514934</code> (or visit <a href="https://aftv.news/8514934">https://aftv.news/8514934</a> — <a href="https://aftv.news/8514934+">link info</a>).</li>
+            <li>When <code>KidsMod-tv.apk</code> finishes downloading, select <strong>Install</strong> (enable <em>Install unknown apps</em> for Downloader if prompted).</li>
+          </ol>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Direct Latest APK URL</span>
+              <button class="copy-btn" type="button" data-copy="https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk">Copy</button>
+            </div>
+            <pre><code>https://github.com/ghanasyampb/KidsMod/releases/latest/download/KidsMod-tv.apk</code></pre>
+          </div>
+          <p class="card-muted"><em>Note:</em> Fire TV users may need the <strong>Downloader Browser Plugin</strong> installed for direct URL downloads.</p>
+        </article>
+
+        <div class="callout callout-warning" role="note" aria-labelledby="play-protect-heading">
+          <h3 id="play-protect-heading">Google Play Protect Note (India / Google TV)</h3>
+          <p>On newer Google TV and Android TV builds (especially in India and other regions with Google's <em>Enhanced Fraud Protection</em>), Play Protect automatically blocks sideloaded APKs that declare an Accessibility Service — <strong>even for 100% offline, open-source apps with zero <code>INTERNET</code> permission</strong> like KidsMod.</p>
+          <ol class="steps-list">
+            <li>Open <strong>Google Play Store</strong> → <strong>Profile icon</strong> → <strong>Play Protect</strong> → <strong>Gear icon (Settings)</strong> → temporarily turn <strong>OFF</strong> <em>"Scan apps with Play Protect"</em>.</li>
+            <li>Install KidsMod via <strong>Downloader (<code>8514934</code>)</strong> or your downloaded APK.</li>
+            <li>Return to Play Protect and turn <strong>"Scan apps with Play Protect"</strong> back <strong>ON</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="callout callout-success" aria-labelledby="accessibility-heading">
+          <h3 id="accessibility-heading">1-Toggle Accessibility Setup (Remote Only)</h3>
+          <ol class="steps-list">
+            <li>Open <strong>KidsMod</strong> and pass the Parental Gate to enter <strong>Setup</strong>.</li>
+            <li>Select <strong>Enable Accessibility Protection</strong> from the setup banner. On standard Android TV / Google TV, turn <strong>KidsMod</strong> <strong>ON</strong>.</li>
+            <li>On <strong>Xiaomi Mi TV / Android TV 9</strong> (where the OEM stubs out the direct Accessibility intent), KidsMod automatically bypasses the broken stub, opens TV Settings, and guides you: <strong>Device Preferences → Accessibility → KidsMod → Turn ON</strong>.</li>
+            <li>Return to KidsMod, choose your allowlisted apps and timer duration, and select <strong>Start Kid Mode</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Option 2: Direct APK</h3>
+            <p class="card-muted">Download <code>KidsMod-tv.apk</code> or <code>KidsMod-v1.1.2.apk</code> from the <a href="https://github.com/ghanasyampb/KidsMod/releases/latest">GitHub Releases</a> page and sideload it.</p>
+            <p class="hash-box"><strong>SHA-256 (v1.1.2):</strong><br><code>32575484085edd3c6b754907a0d3aebf6cccf69caf80023d2644b6ff2a73c720</code></p>
+          </article>
+
+          <article class="card">
+            <h3>Option 3: Obtainium</h3>
+            <p class="card-muted">Track GitHub Releases for automatic signed updates using <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>. Paste this repo URL:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>Repo URL</span>
+                <button class="copy-btn" type="button" data-copy="https://github.com/ghanasyampb/KidsMod">Copy</button>
+              </div>
+              <pre><code>https://github.com/ghanasyampb/KidsMod</code></pre>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Option 4: Optional ADB</h3>
+            <p class="card-muted">Prefer installing from a computer? Also covers legacy <code>appops</code> grants for API 21.</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span>ADB Install</span>
+                <button class="copy-btn" type="button" data-copy="adb connect &lt;TV_IP&gt;:5555&#10;adb install -r KidsMod-v1.1.2.apk">Copy</button>
+              </div>
+              <pre><code>adb connect &lt;TV_IP&gt;:5555
+adb install -r KidsMod-v1.1.2.apk</code></pre>
+            </div>
+            <p class="card-muted">See <a href="https://github.com/ghanasyampb/KidsMod/blob/main/docs/adb-commands.md">docs/adb-commands.md</a> for testing commands.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Privacy & Security -->
+    <section class="section section-alt" id="privacy" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="privacy-heading">Privacy &amp; Zero-Trust Transparency</h2>
+          <p>Parents shouldn't have to trust a black box with their living-room TV. KidsMod requests zero network access and every single permission can be audited in source.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Zero Network Access</h3>
+            <p class="card-muted">There is <strong>no <code>android.permission.INTERNET</code></strong> permission anywhere in KidsMod. It cannot send viewing habits, app lists, telemetry, crash reports, or ads over the network.</p>
+          </article>
+
+          <article class="card">
+            <h3>Accessibility Never Reads Your Screen</h3>
+            <p class="card-muted"><code>KioskAccessibilityService</code> explicitly sets <code>android:canRetrieveWindowContent="false"</code> and listens only to <code>typeWindowStateChanged</code> events — it cannot read screen text, keystrokes, or passwords.</p>
+          </article>
+
+          <article class="card">
+            <h3>Why <code>QUERY_ALL_PACKAGES</code> Is Declared</h3>
+            <p class="card-muted">Used strictly on-device to list installed TV and Android apps so parents can select which apps belong on the Kid Mode allowlist.</p>
+          </article>
+
+          <article class="card">
+            <h3>Local-Only Supporting Permissions</h3>
+            <p class="card-muted"><code>RECEIVE_BOOT_COMPLETED</code> restores active sessions after power loss. <code>SYSTEM_ALERT_WINDOW</code>, <code>PACKAGE_USAGE_STATS</code>, and <code>FOREGROUND_SERVICE_SPECIAL_USE</code> support the optional legacy watchdog fallback.</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <h3>Audit the Manifest Yourself</h3>
+          <p class="card-muted">Inspect the exact declarations in the public repository:</p>
+          <ul class="feature-list">
+            <li><a href="https://github.com/ghanasyampb/KidsMod/blob/main/app/src/main/AndroidManifest.xml"><code>app/src/main/AndroidManifest.xml</code></a> — verify zero <code>INTERNET</code> permission.</li>
+            <li><a href="https://github.com/ghanasyampb/KidsMod/blob/main/app/src/main/res/xml/kiosk_accessibility_config.xml"><code>app/src/main/res/xml/kiosk_accessibility_config.xml</code></a> — verify <code>canRetrieveWindowContent="false"</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Tested TV Compatibility Table & Community Movement -->
+    <section class="section" id="compatibility" aria-labelledby="compatibility-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="compatibility-heading">Tested TV Compatibility</h2>
+          <p>We only mark devices as Verified after real family testing. Every other brand below is honestly listed as needing community testing.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">TV / Streaming Device</th>
+                <th scope="col">OS Version</th>
+                <th scope="col">Status</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Xiaomi Mi TV</strong></td>
+                <td>Android TV 9</td>
+                <td><span class="badge badge-green">✅ Verified</span></td>
+                <td class="table-note">Zero-ADB remote setup verified (automatic Mi TV Accessibility stub bypass).</td>
+              </tr>
+              <tr>
+                <td><strong>iFFALCON TV</strong></td>
+                <td>Android TV 11+</td>
+                <td><span class="badge badge-green">✅ Verified</span></td>
+                <td class="table-note">Zero-ADB setup &amp; steady floating countdown pill verified in <code>v1.1.2</code>.</td>
+              </tr>
+              <tr>
+                <td>Sony Bravia</td>
+                <td>Android TV / Google TV</td>
+                <td><span class="badge badge-amber">Community Testing Needed</span></td>
+                <td class="table-note">Help test &amp; report your results.</td>
+              </tr>
+              <tr>
+                <td>TCL</td>
+                <td>Android TV / Google TV</td>
+                <td><span class="badge badge-amber">Community Testing Needed</span></td>
+                <td class="table-note">Help test &amp; report your results.</td>
+              </tr>
+              <tr>
+                <td>Xiaomi Mi Box 3 / Mi Box S 4K</td>
+                <td>Android TV 8–12</td>
+                <td><span class="badge badge-amber">Community Testing Needed</span></td>
+                <td class="table-note">Help test &amp; report your results.</td>
+              </tr>
+              <tr>
+                <td>Amazon Fire TV / Fire Stick</td>
+                <td>Fire OS</td>
+                <td><span class="badge badge-amber">Community Testing Needed</span></td>
+                <td class="table-note">Help test &amp; report your results.</td>
+              </tr>
+              <tr>
+                <td>Nvidia Shield TV</td>
+                <td>Android TV 11</td>
+                <td><span class="badge badge-amber">Community Testing Needed</span></td>
+                <td class="table-note">Help test &amp; report your results.</td>
+              </tr>
+              <tr>
+                <td>Hisense</td>
+                <td>Android TV / Google TV</td>
+                <td><span class="badge badge-amber">Community Testing Needed</span></td>
+                <td class="table-note">Help test &amp; report your results.</td>
+              </tr>
+              <tr>
+                <td>Onn 4K / 4K Pro</td>
+                <td>Google TV</td>
+                <td><span class="badge badge-amber">Community Testing Needed</span></td>
+                <td class="table-note">Help test &amp; report your results.</td>
+              </tr>
+              <tr>
+                <td>Chromecast with Google TV</td>
+                <td>Google TV</td>
+                <td><span class="badge badge-amber">Community Testing Needed</span></td>
+                <td class="table-note">Help test &amp; report your results.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <h3>Help Test KidsMod on Your TV</h3>
+          <p class="card-muted">Install via Downloader (<code>8514934</code>), try escaping with Home, Back, Settings, Netflix, Prime Video, or Assistant keys, and share a quick report so other families know what works. You can also contribute OEM fixes or translations following <a href="https://github.com/ghanasyampb/KidsMod/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+          <p><a class="btn btn-primary" href="https://github.com/ghanasyampb/KidsMod/issues/new?template=device_report.md">Submit a 1-Minute TV Compatibility Report</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Known Limitations -->
+    <section class="section section-alt" id="limitations" aria-labelledby="limitations-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="limitations-heading">Known Limitations (Honest &amp; Transparent)</h2>
+          <p>KidsMod runs without root privileges on standard Android TV firmware, which comes with a few predictable OS limits.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>~4–5 Second Home Snap-Back Delay</h3>
+            <p class="card-muted">When KidsMod is not set as the TV's default Home app, pressing Home can show a ~4–5 second Android OS <code>stopAppSwitches</code> delay before snapping back to Kid Launcher.</p>
+          </article>
+
+          <article class="card">
+            <h3>Google Play Protect Prompt</h3>
+            <p class="card-muted">In regions with Enhanced Fraud Protection (such as India), Play Protect may block sideloading APKs declaring Accessibility Services via Downloader until temporarily paused during install.</p>
+          </article>
+
+          <article class="card">
+            <h3>HDMI Input &amp; Safe Mode Limits</h3>
+            <p class="card-muted">As a non-root app, KidsMod cannot block physical TV HDMI input switching or booting into Android OS Safe Mode.</p>
+          </article>
+
+          <article class="card">
+            <h3>Forgotten PIN / D-Pad Sequence Reset</h3>
+            <p class="card-muted">If forgotten, reset KidsMod back to Worded Math with <code>adb shell pm clear io.github.ghanasyampb.kidsmod</code> or by uninstalling and reinstalling the app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Are there free parental controls for Android TV without a subscription?</summary>
+            <div class="faq-answer">
+              <p>Yes. KidsMod is free, MIT-licensed open-source software with no subscription, no ads, no account signup, and no internet connection required.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I set up KidsMod on Xiaomi Mi TV or Mi Box without ADB or a computer?</summary>
+            <div class="faq-answer">
+              <p>Yes. KidsMod uses a single Accessibility toggle that you enable with your TV remote. On Xiaomi Mi TV (Android TV 9), where the direct Accessibility shortcut is stubbed out by the manufacturer, KidsMod automatically skips the broken stub, opens TV Settings, and guides you to <strong>Device Preferences → Accessibility → KidsMod → Turn ON</strong>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does KidsMod enforce screen-time limits offline?</summary>
+            <div class="faq-answer">
+              <p>When you start Kid Mode, KidsMod writes one <code>endTimestamp</code> value to local Device-Protected Storage, shows a non-focusable floating countdown pill over approved apps, blocks escape into unauthorized apps, and displays a full-screen Time's Up lock screen when the timer hits zero — all 100% offline.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why did Google Play Protect block KidsMod during installation?</summary>
+            <div class="faq-answer">
+              <p>On newer Google TV and Android TV builds (especially in India and regions with Enhanced Fraud Protection), Play Protect automatically blocks sideloaded APKs that declare an Accessibility Service — even 100% offline open-source apps with zero <code>INTERNET</code> permission. Temporarily turn off <em>Scan apps with Play Protect</em> in <strong>Play Store → Profile → Play Protect → Settings</strong>, install KidsMod, then turn Play Protect back on.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does the Kid Mode timer survive a TV reboot or power unplug?</summary>
+            <div class="faq-answer">
+              <p>Yes. KidsMod saves the session end timestamp once in Direct-Boot-safe Device-Protected Storage. If the TV reboots or loses power, <code>BootReceiver</code> restores the active session or Time's Up lock screen automatically.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I uninstall KidsMod or reset a forgotten Parent PIN or D-Pad Sequence?</summary>
+            <div class="faq-answer">
+              <p>You can uninstall KidsMod like any normal Android TV app from <strong>TV Settings → Apps → KidsMod → Uninstall</strong>. To reset a forgotten Parent PIN or Invisible D-Pad Sequence back to Worded Math without uninstalling, run <code>adb shell pm clear io.github.ghanasyampb.kidsmod</code>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <ul class="footer-links">
+        <li><a href="https://github.com/ghanasyampb/KidsMod/blob/main/LICENSE">MIT License</a></li>
+        <li><a href="https://github.com/ghanasyampb/KidsMod">GitHub Repository</a></li>
+        <li><a href="https://github.com/ghanasyampb/KidsMod/releases/latest">Releases</a></li>
+        <li><a href="https://github.com/ghanasyampb/KidsMod/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/ghanasyampb/KidsMod/blob/main/docs/adb-commands.md">ADB Docs</a></li>
+        <li><a href="https://github.com/ghanasyampb/KidsMod/issues">Issue Tracker</a></li>
+        <li><a href="llms.txt">llms.txt</a></li>
+      </ul>
+      <p>KidsMod · Released under the MIT License · Zero trackers, zero ads, zero external fonts or CDNs. Current release: <code>v1.1.2</code> (<code>versionCode 4</code>).</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('has-js');
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy') ? resolve() : reject();
+          } catch (err) {
+            reject(err);
+          } finally {
+            document.body.removeChild(ta);
+          }
+        });
+      }
+      var buttons = document.querySelectorAll('[data-copy]');
+      for (var i = 0; i < buttons.length; i++) {
+        (function (btn) {
+          var original = btn.textContent;
+          btn.addEventListener('click', function () {
+            copyText(btn.getAttribute('data-copy')).then(function () {
+              btn.textContent = 'Copied!';
+              btn.classList.add('is-copied');
+              setTimeout(function () {
+                btn.textContent = original;
+                btn.classList.remove('is-copied');
+              }, 1800);
+            }).catch(function () {
+              btn.textContent = 'Copy manually';
+              setTimeout(function () { btn.textContent = original; }, 1800);
+            });
+          });
+        })(buttons[i]);
+      }
+    })();
+  </script>
+</body>
+</html>
